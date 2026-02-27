@@ -47,9 +47,8 @@
 
 <body class="bg-blackline-light min-h-screen p-4 sm:p-8 font-sans">
   <div id="app-container" class="max-w-4xl mx-auto">
-    <!-- HEADER: logo bar (white) + title bar (black) -->
+    <!-- HEADER -->
     <header class="mb-8 rounded-xl shadow-lg overflow-hidden">
-      <!-- Brand bar: logo on white background -->
       <div class="bg-white px-4 sm:px-6 py-3 border-b border-gray-200 flex items-center">
         <img
           src="https://www.blacklinesafety.com/hubfs/Blacklinesafety_2021/images/Logo_color.svg"
@@ -58,7 +57,6 @@
         />
       </div>
 
-      <!-- Title bar: white text on black -->
       <div class="bg-blackline-dark text-white px-4 sm:px-6 py-3">
         <h1 class="m-0 text-xl sm:text-2xl font-semibold tracking-[0.12em] uppercase">
           Solution Finder
@@ -161,7 +159,7 @@
       connectivity: null,
       deviceType: null,
       detection: null,
-      commsPreference: null, // NEW: Yes/No for replacing comms
+      commsPreference: null, // PTT preference for G8-eligible path
       wantsBundle: false,
       responseUrgency: null,
       alertMonitoring: null,
@@ -186,22 +184,22 @@
       "G8 Multi-Gas Detector (Cellular)": {
         name: "G8 Multi-Gas Detector (Cellular)",
         blurb:
-          "A comprehensive multi-gas wearable (up to 5 gases) with advanced lone worker monitoring, two-way communication, and cloud-connected analytics.",
+          "A comprehensive multi-gas wearable (up to 5 gases) with advanced lone worker monitoring and cloud-connected analytics.",
         specs: [
           "Gas Detection: Monitors up to 5 gases simultaneously (LEL, H₂S, CO, O₂, and more).",
           "Lone Worker: Automated fall/no-motion detection and check-ins.",
-          "Communication: Integrated two-way messaging and optional voice.",
+          "Communication: Optional Push-to-Talk (PTT) for team radio-style communication.",
           "Connectivity: Integrated 4G cellular for broad coverage.",
         ],
       },
       "G7x Multi-Gas Detector (Satellite)": {
         name: "G7x Multi-Gas Detector (Satellite)",
         blurb:
-          "The G7x system combines the G7x wearable monitor with the G7 Bridge satellite uplink unit, providing reliable multi-gas detection and lone worker safety via the Iridium® network.",
+          "The G7x system combines the G7x wearable monitor with the G7 Bridge satellite uplink unit, providing reliable multi-gas detection and lone worker safety via the Iridium network.",
         specs: [
           "Gas Detection: Monitors up to 5 gases simultaneously.",
           "Connectivity: Global Iridium satellite (via G7 Bridge).",
-          "Communication: Two-way text messaging with monitoring teams.",
+          "Escalation: Alerting and two-way text messaging (no voice over satellite).",
           "Safety Features: Fall/no-motion detection, SOS latch, remote worker monitoring.",
         ],
       },
@@ -219,11 +217,11 @@
       "EXO 8 Area Monitor (Satellite)": {
         name: "EXO 8 Area Monitor (Satellite)",
         blurb:
-          "EXO 8 configured with satellite for long-term monitoring in remote, off-grid worksites.",
+          "Satellite-enabled EXO 8 for long-term monitoring in remote, off-grid worksites.",
         specs: [
           "Gas Detection: Monitors up to 8 gases simultaneously.",
           "Connectivity: Global Iridium satellite (via module).",
-          "Alarms: 110 dB siren and high-visibility light array.",
+          "Escalation: Alerting and two-way text messaging (no voice over satellite).",
           "Deployment: Drop-and-go with automatic compliance reporting.",
         ],
       },
@@ -232,7 +230,7 @@
         blurb:
           "Combines multi-gas detection with integrated gamma radiation sensing for HazMat, fire, and CBRN teams.",
         specs: [
-          "Detection: Up to 8 gases + integrated gamma radiation sensor.",
+          "Detection: Up to 8 gases plus integrated gamma radiation sensor.",
           "Gamma Range: Detects low-level gamma at extended range.",
           "Connectivity: Integrated 4G cellular.",
           "Battery Life: Up to 100 days runtime in standard operation.",
@@ -243,10 +241,10 @@
         blurb:
           "Satellite-enabled EXO 8 Gamma for remote environments requiring both atmospheric and gamma radiation monitoring.",
         specs: [
-          "Detection: Up to 8 gases + integrated gamma radiation sensor.",
+          "Detection: Up to 8 gases plus integrated gamma radiation sensor.",
           "Connectivity: Global Iridium satellite (via module).",
+          "Escalation: Alerting and two-way text messaging (no voice over satellite).",
           "Durability: Cast aluminum frame, IP66 weatherproof rating.",
-          "Alarms: 110 dB siren and high-visibility light array.",
         ],
       },
     };
@@ -260,6 +258,7 @@
 
       "G7x Multi-Gas Detector (Satellite)":
         "https://www.blacklinesafety.com/hubfs/2021%20Website/Images/Products/Personal%20Gas%20Detection/G7%20Multi-Gas%20Pump/G7x%20Multi-gas%20detector.png",
+
       "EXO 8 Area Monitor (Cellular)":
         "https://www.blacklinesafety.com/hubfs/website/images/products/exo/exo8-fire-hazmat-map.png",
       "EXO 8 Area Monitor (Satellite)":
@@ -293,62 +292,14 @@
         title: "STEP 1 — What are you trying to do?",
         question: "Which type of work are you planning for?",
         options: [
-          {
-            icon: "🕳️",
-            title: "Confined space entry",
-            blurb:
-              "Pre-entry checks and continuous monitoring in tanks, vessels, vaults or pits.",
-            value: "Confined Space Entry",
-          },
-          {
-            icon: "🧍",
-            title: "Lone or remote workers",
-            blurb:
-              "Workers who are on their own, on night shifts or out of direct line of sight.",
-            value: "Lone Worker",
-          },
-          {
-            icon: "🚧",
-            title: "Area or fence-line monitoring",
-            blurb:
-              "Monitoring around units, loading bays, fence-lines or temporary work zones.",
-            value: "Area / Fence-Line Monitoring",
-          },
-          {
-            icon: "🛠️",
-            title: "Turnarounds or shutdowns",
-            blurb:
-              "Large maintenance events with many contractors and changing work zones.",
-            value: "Turnarounds & Shutdowns",
-          },
-          {
-            icon: "🚒",
-            title: "Fire & HazMat incident response",
-            blurb:
-              "Rapid deployment to leaks, fires and unknown chemical releases.",
-            value: "Incident Response",
-          },
-          {
-            icon: "☢️",
-            title: "Radiation / HazMat response",
-            blurb:
-              "Events where you may have radiological hazards as well as gas risks.",
-            value: "Radiation Detection & HazMat Response",
-          },
-          {
-            icon: "🌫️",
-            title: "Routine leak or ambient checks",
-            blurb:
-              "General air quality, leak checks or patrols around equipment and lines.",
-            value: "Ambient Monitoring",
-          },
-          {
-            icon: "🏭",
-            title: "Fixed facility or plant areas",
-            blurb:
-              "Specific locations like basements, utility rooms, depots or plant areas.",
-            value: "Fixed Site Monitoring",
-          },
+          { icon: "🕳️", title: "Confined space entry", blurb: "Pre-entry checks and continuous monitoring in tanks, vessels, vaults or pits.", value: "Confined Space Entry" },
+          { icon: "🧍", title: "Lone or remote workers", blurb: "Workers who are on their own, on night shifts or out of direct line of sight.", value: "Lone Worker" },
+          { icon: "🚧", title: "Area or fence-line monitoring", blurb: "Monitoring around units, loading bays, fence-lines or temporary work zones.", value: "Area / Fence-Line Monitoring" },
+          { icon: "🛠️", title: "Turnarounds or shutdowns", blurb: "Large maintenance events with many contractors and changing work zones.", value: "Turnarounds & Shutdowns" },
+          { icon: "🚒", title: "Fire and HazMat incident response", blurb: "Rapid deployment to leaks, fires and unknown chemical releases.", value: "Incident Response" },
+          { icon: "☢️", title: "Radiation and HazMat response", blurb: "Events where you may have radiological hazards as well as gas risks.", value: "Radiation Detection & HazMat Response" },
+          { icon: "🌫️", title: "Routine leak or ambient checks", blurb: "General air quality, leak checks or patrols around equipment and lines.", value: "Ambient Monitoring" },
+          { icon: "🏭", title: "Fixed facility or plant areas", blurb: "Specific locations like basements, utility rooms, depots or plant areas.", value: "Fixed Site Monitoring" },
         ],
       },
 
@@ -356,44 +307,18 @@
         title: "STEP 2 — Who or what are you protecting?",
         question: "Do you mainly need to protect people, an area, or both?",
         options: [
-          {
-            icon: "👤",
-            title: "Individual workers (wearables)",
-            blurb: "Each worker has a personal device for their own protection.",
-            value: "Personal",
-          },
-          {
-            icon: "🗺️",
-            title: "A work area or site",
-            blurb: "Devices are placed around a zone, perimeter or entry points.",
-            value: "Area",
-          },
-          {
-            icon: "➕",
-            title: "Both / not sure",
-            blurb: "We expect to protect people and the surrounding area.",
-            value: "Both",
-          },
+          { icon: "👤", title: "Individual workers (wearables)", blurb: "Each worker has a personal device for their own protection.", value: "Personal" },
+          { icon: "🗺️", title: "A work area or site", blurb: "Devices are placed around a zone, perimeter or entry points.", value: "Area" },
+          { icon: "➕", title: "Both or not sure", blurb: "We expect to protect people and the surrounding area.", value: "Both" },
         ],
       },
 
       connectivity: {
         title: "STEP 3 — Where will people mainly be working?",
-        question:
-          "Will they mostly be in cellular coverage or in remote/off-grid locations?",
+        question: "Will they mostly be in cellular coverage or in remote/off-grid locations?",
         options: [
-          {
-            icon: "📶",
-            title: "Areas with cellular coverage",
-            blurb: "Sites with reliable 4G/5G mobile service.",
-            value: "Cellular",
-          },
-          {
-            icon: "🛰️",
-            title: "Remote or off-grid locations",
-            blurb: "Little or no cellular coverage — satellite is required.",
-            value: "Satellite",
-          },
+          { icon: "📶", title: "Areas with cellular coverage", blurb: "Sites with reliable 4G/5G mobile service.", value: "Cellular" },
+          { icon: "🛰️", title: "Remote or off-grid locations", blurb: "Little or no cellular coverage, satellite is required.", value: "Satellite" },
         ],
       },
 
@@ -401,27 +326,9 @@
         title: "STEP 6 — How fast do you need to know something is wrong?",
         question: "How quickly do you need to see and react to safety events?",
         options: [
-          {
-            icon: "🕒",
-            title: "Within a few hours / end of shift",
-            blurb:
-              "We mainly need records and proof for compliance and audits.",
-            value: "Hours",
-          },
-          {
-            icon: "⏱️",
-            title: "Within a few minutes",
-            blurb:
-              "Supervisors or a control room should see issues while work is underway.",
-            value: "Minutes",
-          },
-          {
-            icon: "🚨",
-            title: "Within seconds with a clear response",
-            blurb:
-              "If something happens, we need to see it immediately and follow a set process.",
-            value: "Seconds",
-          },
+          { icon: "🕒", title: "Within a few hours or end of shift", blurb: "We mainly need records and proof for compliance and audits.", value: "Hours" },
+          { icon: "⏱️", title: "Within a few minutes", blurb: "Supervisors or a control room should see issues while work is underway.", value: "Minutes" },
+          { icon: "🚨", title: "Within seconds with a clear response", blurb: "We need to see it immediately and follow a set process.", value: "Seconds" },
         ],
       },
 
@@ -429,50 +336,41 @@
         title: "STEP 7 — Who will be watching for alerts?",
         question: "Who will be watching alerts while people are working?",
         options: [
-          {
-            icon: "📝",
-            title: "No one watches live — we review later",
-            blurb:
-              "We don’t have someone watching a screen during the shift.",
-            value: "None",
-          },
-          {
-            icon: "👥",
-            title: "Our team watches during working hours",
-            blurb:
-              "Supervisors or a control room monitor alerts when operations are running.",
-            value: "Internal",
-          },
-          {
-            icon: "🌐",
-            title: "We need 24/7 coverage",
-            blurb:
-              "We want alerts watched nights, weekends and holidays, not just during the day.",
-            value: "External",
-          },
+          { icon: "📝", title: "No one watches live, we review later", blurb: "We don’t have someone watching a screen during the shift.", value: "None" },
+          { icon: "👥", title: "Our team watches during working hours", blurb: "Supervisors or a control room monitor alerts when operations are running.", value: "Internal" },
+          { icon: "🌐", title: "We need 24/7 coverage", blurb: "We want alerts watched nights, weekends and holidays.", value: "External" },
         ],
       },
 
-      // NEW STEP: comms with image icons
       comms: {
-        title: "STEP 5 — Communication needs",
-        question:
-          "Are you looking to replace radios or phones with built-in communication on this device?",
+        title: "STEP 5 — Team communication",
+        question: "Do you want Push-to-Talk on the device for radio-style team communication?",
         options: [
           {
-            iconUrl:
-              "https://www.motorolasolutions.com/content/dam/msi/Products/Two-way-Radio-Accessories/ad700ex/ptt-front-2.png",
-            title: "Yes — replace radios/phones with Push-to-Talk",
-            blurb:
-              "We’d like workers to talk over G8 instead of carrying a separate radio or phone.",
+            iconSvg: `
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none">
+                <path d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M19 11a7 7 0 01-14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            `,
+            title: "Yes, add Push-to-Talk",
+            blurb: "Use the device for radio-style team communication.",
             value: "Yes",
           },
           {
-            iconUrl:
-              "https://www.motorolasolutions.com/content/dam/msi/images/business/products/two-way_radios/portable_radios/wide_area_large_business_portable_radios/xpr7550-is/_images/_staticfiles/csa_front_fkp_refinery_lg.jpg",
-            title: "No — we’ll keep radios/phones separate",
-            blurb:
-              "We’ll still use existing radios/phones and don’t need voice built into the gas detector.",
+            iconSvg: `
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none">
+                <path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M10 5a2 2 0 014 0v6a2 2 0 01-3.3 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M19 11a7 7 0 01-5 6.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            `,
+            title: "No, keep radios separate",
+            blurb: "We will continue using existing radios and phones for team communication.",
             value: "No",
           },
         ],
@@ -487,27 +385,27 @@
       },
       "Cellular|Personal|Multi-Gas": {
         deviceKey: "G8 Multi-Gas Detector (Cellular)",
-        note: "The G8 is recommended for its multi-gas capability, two-way communication, and advanced lone-worker features.",
+        note: "The G8 is recommended for multi-gas capability and advanced lone worker safety features.",
       },
       "Satellite|Personal|Multi-Gas": {
         deviceKey: "G7x Multi-Gas Detector (Satellite)",
-        note: "The G7x with the G7 Bridge provides reliable multi-gas monitoring and full lone-worker safety features in areas without cellular coverage.",
+        note: "The G7x with the G7 Bridge provides reliable multi-gas monitoring and full lone worker safety features in areas without cellular coverage.",
       },
       "Cellular|Area|Gas": {
         deviceKey: "EXO 8 Area Monitor (Cellular)",
-        note: "The EXO 8 provides up to 8-gas detection and 100-day battery life for flexible site coverage.",
+        note: "EXO 8 provides up to 8-gas detection and long battery life for flexible site coverage.",
       },
       "Cellular|Area|Both": {
         deviceKey: "EXO 8 Gamma Area Monitor (Cellular)",
-        note: "EXO 8 Gamma is required for integrated gamma radiation detection and gas monitoring.",
+        note: "EXO 8 Gamma is used when you need integrated gamma radiation detection plus gas monitoring.",
       },
       "Satellite|Area|Gas": {
         deviceKey: "EXO 8 Area Monitor (Satellite)",
-        note: "The satellite-enabled EXO 8 is designed for long-term area monitoring in remote locations.",
+        note: "Satellite-enabled EXO 8 is designed for long-term area monitoring in remote locations.",
       },
       "Satellite|Area|Both": {
         deviceKey: "EXO 8 Gamma Area Monitor (Satellite)",
-        note: "EXO 8 Gamma is required for integrated gamma radiation detection and gas monitoring in remote locations.",
+        note: "EXO 8 Gamma is used when you need integrated gamma detection plus gas monitoring in remote locations.",
       },
     };
 
@@ -552,7 +450,6 @@
       if (!state.connectivity) return "connectivity";
       if (!state.detection) return "hazards";
 
-      // comms question only for Personal + Cellular + Multi-gas
       if (needsCommsQuestion(state) && !state.commsPreference) {
         return "comms";
       }
@@ -562,7 +459,7 @@
       return "result";
     }
 
-    // *** HAZARDS QUESTION ***
+    // Hazards question
     function getHazardQuestion(state) {
       const { application, deviceType, connectivity } = state;
       let options = [];
@@ -583,7 +480,6 @@
           "Confined Space Entry",
           "Turnarounds & Shutdowns",
           "Incident Response",
-          "Radiation Detection & HazMat Response",
           "Lone Worker",
         ];
 
@@ -592,15 +488,14 @@
             {
               icon: "5️⃣",
               title: "Multi-gas (up to 5 gases)",
-              blurb:
-                "Workers may be exposed to several gases at once and need broader protection.",
+              blurb: "Workers may be exposed to several gases at once and need broader protection.",
               value: "Multi-Gas",
             },
           ];
 
           if (application === "Lone Worker") {
             note =
-              "For lone or remote workers, multi-gas protection on a lone-worker device is recommended so they are covered from multiple hazards.";
+              "For lone or remote workers, multi-gas protection on a lone worker device is recommended so they are covered from multiple hazards.";
           } else {
             note =
               "For this type of work, multi-gas detection is standard best practice so each worker is protected from multiple gas hazards.";
@@ -611,31 +506,27 @@
               {
                 icon: "5️⃣",
                 title: "Multiple gases per device",
-                blurb:
-                  "In remote or off-grid locations, each worker may face more than one gas risk and needs broader protection.",
+                blurb: "For remote or off-grid locations, each worker is protected from multiple gas risks.",
                 value: "Multi-Gas",
               },
             ];
             note =
-              "For satellite-connected personal devices, we only support multi-gas monitoring so each worker has broad protection in remote locations.";
+              "For satellite-connected personal devices, this solution finder supports multi-gas monitoring so each worker has broad protection in remote locations.";
           } else {
             options = [
               {
                 icon: "1️⃣",
                 title: "One gas per device",
-                blurb:
-                  "You only need one gas per worker, such as H₂S or CO, for basic compliance.",
+                blurb: "You only need one gas per worker, such as H₂S or CO, for basic compliance.",
                 value: "Single-Gas",
               },
               {
                 icon: "5️⃣",
                 title: "Multiple gases per device",
-                blurb:
-                  "Workers may face several gases and need a single device to cover them.",
+                blurb: "Workers may face several gases and need one device to cover them.",
                 value: "Multi-Gas",
               },
             ];
-
             note =
               "Choose multi-gas if workers may encounter more than one gas hazard during their tasks.";
           }
@@ -645,15 +536,13 @@
           {
             icon: "🛢️",
             title: "Gas detection only",
-            blurb:
-              "You only need to monitor toxic and combustible gases in the area.",
+            blurb: "You only need to monitor toxic and combustible gases in the area.",
             value: "Gas",
           },
           {
             icon: "☢️",
-            title: "Gas + gamma radiation",
-            blurb:
-              "You also need gamma radiation detection at the same monitoring point.",
+            title: "Gas plus gamma radiation",
+            blurb: "You also need gamma radiation detection at the same monitoring point.",
             value: "Both",
           },
         ];
@@ -663,7 +552,7 @@
             "For radiation and HazMat response, we recommend gas and gamma detection in a single area monitor (EXO 8 Gamma).";
         } else {
           note =
-            "Many teams only need gas detection. Choose gamma if you also need radiation coverage at this location.";
+            "Many teams only need gas detection. Choose gamma only if you also need radiation coverage at this location.";
         }
       }
 
@@ -684,11 +573,10 @@
           "Confined Space Entry",
           "Turnarounds & Shutdowns",
           "Incident Response",
-          "Radiation Detection & HazMat Response",
           "Lone Worker",
         ];
         if (mustMulti.includes(application)) return "Multi-Gas";
-        return "Multi-Gas";
+        return null; // do not auto-select for lower-risk personal use cases
       }
 
       if (deviceType === "Area") {
@@ -738,10 +626,15 @@
         state.detection = null;
         state.commsPreference = null;
         state.wantsBundle = currentStepSelection === "Both";
-        state.deviceType = inferPrimaryDeviceType(
-          state.application,
-          currentStepSelection
-        );
+
+        state.deviceType = inferPrimaryDeviceType(state.application, currentStepSelection);
+
+        // Guardrail: radiation response always uses an area monitor as primary
+        if (state.application === "Radiation Detection & HazMat Response") {
+          state.deviceType = "Area";
+          state.wantsBundle = true;
+        }
+
         state.responseUrgency = null;
         state.alertMonitoring = null;
       } else if (stepKey === "connectivity") {
@@ -814,7 +707,7 @@
         }
       }
 
-      // Progress: now 7 steps
+      // Progress
       const totalSteps = 7;
       let currentStep = STEP_ORDER.indexOf(stepKey) + 1;
       if (stepKey === "result") currentStep = totalSteps + 1;
@@ -913,9 +806,12 @@
           const isSelected =
             option.value === currentStepSelection ? "selected-option" : "";
 
-          const iconHtml = option.iconUrl
-            ? `<img src="${option.iconUrl}" alt="${option.title}" class="h-10 w-10 object-contain rounded-sm" />`
-            : `<span class="text-2xl">${option.icon || ""}</span>`;
+          let iconHtml = "";
+          if (option.iconSvg) {
+            iconHtml = `<span class="text-blackline-red">${option.iconSvg}</span>`;
+          } else {
+            iconHtml = `<span class="text-2xl">${option.icon || ""}</span>`;
+          }
 
           return `
             <button
@@ -953,7 +849,6 @@
         "Confined Space Entry",
         "Turnarounds & Shutdowns",
         "Incident Response",
-        "Radiation Detection & HazMat Response",
         "Lone Worker",
       ];
       const isHighRisk = highRiskApps.includes(application);
@@ -965,61 +860,53 @@
       // G6
       if (deviceKey === "G6 Single-Gas Detector") {
         if (responseUrgency === "Hours") {
-          planName = "Protect (base plan)";
+          planName = "Protect";
           planSummary =
-            "Best if you mainly need compliance records and are comfortable seeing data every few hours. Maximizes battery life (up to 12 months per charge).";
+            "Best when you mainly need compliance records and are comfortable seeing data every few hours. Maximizes battery life.";
         } else {
-          planName = "Protect Plus (enhanced plan)";
+          planName = "Protect Plus";
           planSummary =
-            "Best if you want near real-time visibility, with updates about every 5 minutes so supervisors can see issues while people are still working.";
+            "Best when you want near real-time visibility, with frequent updates so supervisors can see issues while people are still working.";
         }
       }
 
       // G8
       else if (deviceKey === "G8 Multi-Gas Detector (Cellular)") {
         if (responseUrgency === "Hours") {
-          if (isHighRisk) {
-            planName = "G8 STANDARD";
-            planSummary =
-              "Gives you site visibility, real-time gas event locations, and trend reports while still keeping things simple for higher-risk jobs.";
-          } else {
-            planName = "G8 LITE";
-            planSummary =
-              "Best if you’re focused on compliance and fleet management and you mainly review events after the fact.";
-          }
-        } else if (responseUrgency === "Minutes") {
-          planName = isHighRisk ? "G8 PRO" : "G8 STANDARD";
-          planSummary = isHighRisk
-            ? "G8 PRO adds full event monitoring, man-down alerts and structured response workflows, which are important for higher-risk work."
-            : "G8 STANDARD gives you live site visibility, gas event locations and analytics so supervisors can react during the shift.";
-        } else if (responseUrgency === "Seconds") {
-          planName = "G8 PRO";
+          planName = "Standard";
           planSummary =
-            "G8 PRO is designed for rapid response, with full alert monitoring, man-down and no-motion events, and structured workflows for your team.";
+            "Designed for fleet visibility and reporting when events can be reviewed after the shift.";
+        } else if (responseUrgency === "Minutes") {
+          planName = "Pro";
+          planSummary =
+            "Designed for near real-time visibility and active response during operations.";
+        } else if (responseUrgency === "Seconds") {
+          planName = "Pro";
+          planSummary =
+            "Designed for rapid response and structured handling of safety events.";
         }
 
-        if (planName === "G8 PRO" && isHighRisk && alertMonitoring === "External") {
-          planName = "G8 PRO (with Enterprise-style customization)";
-          planSummary +=
-            " For large or very high-risk operations, talk to our team about tailoring this to an Enterprise package with deeper integrations.";
+        if (alertMonitoring === "External") {
+          planName = "Enterprise";
+          planSummary =
+            "Designed for organizations requiring 24/7 monitoring and structured escalation workflows.";
         }
 
-        // Always suggest PTT as an add-on for G8
-        addOns.push({
-          name: "Push-to-Talk (PTT)",
-          reason:
-            "Helps workers communicate like a radio channel without carrying separate radios, especially useful on busy sites.",
-        });
+        // PTT add-on only if user explicitly wants PTT
+        if (state.commsPreference === "Yes") {
+          addOns.push({
+            name: "Push-to-Talk (PTT)",
+            reason: "Adds radio-style team communication on the device.",
+          });
+        }
+
         addOns.push({
           name: "Device Protection",
           reason:
             "Covers fast replacement if a device is lost, stolen or damaged, which is common in large fleets or contractor-heavy sites.",
         });
 
-        if (
-          application === "Confined Space Entry" ||
-          application === "Turnarounds & Shutdowns"
-        ) {
+        if (application === "Confined Space Entry" || application === "Turnarounds & Shutdowns") {
           addOns.push({
             name: "Auto Gas Supply",
             reason:
@@ -1027,45 +914,40 @@
           });
         }
 
-        if (isHighRisk || responseUrgency === "Seconds") {
-          if (alertMonitoring === "External") {
-            addOns.push({
-              name: "Blackline-Monitoring (24/7 SOC)",
-              reason:
-                "Provides 24/7 monitoring by Blackline’s Safety Operations Center when you don’t have internal coverage around the clock.",
-            });
-          }
+        const hasActiveResponse = alertMonitoring === "Internal" || alertMonitoring === "External";
+        const supportsEmergencyVoice = true; // cellular path
+
+        if (supportsEmergencyVoice && hasActiveResponse && (isHighRisk || responseUrgency === "Seconds")) {
           addOns.push({
             name: "Emergency Voice Calling",
             reason:
-              "Enables hands-free voice to a live agent during emergencies so workers aren’t limited to text-only communication.",
+              "Supports alert escalation by allowing responders or monitoring teams to call the device to verify worker status and coordinate next steps.",
+          });
+        }
+
+        if (alertMonitoring === "External") {
+          addOns.push({
+            name: "Blackline Monitored",
+            reason:
+              "Provides 24/7 monitoring by Blackline’s Safety Operations Center when you don’t have internal coverage around the clock.",
           });
         }
       }
 
-      // G7x — text-only (no PTT / voice)
+      // G7x
       else if (deviceKey === "G7x Multi-Gas Detector (Satellite)") {
-        planName =
-          alertMonitoring === "External"
-            ? "System Access + Blackline-Monitored Plan"
-            : "System Access + Self-Monitored Plan";
+        planName = "System Access";
 
         if (alertMonitoring === "External") {
           planSummary =
-            "Blackline’s monitoring team handles alerts 24/7 over satellite, using two-way text messaging to reach workers in remote or offshore locations.";
+            "Includes System Access with Blackline Monitored. Alerts are handled around the clock by Blackline’s Safety Operations Center, with two-way text escalation over satellite.";
         } else if (alertMonitoring === "Internal") {
           planSummary =
-            "Your team uses Blackline Live to manage alerts in real time and exchange two-way text messages with satellite-connected workers.";
+            "Includes System Access with Self Monitoring. Your team manages alerts in Blackline Live and escalates via two-way text over satellite.";
         } else {
           planSummary =
-            "Core System Access keeps devices connected via satellite and sends alerts and two-way text messages into Blackline Live for review.";
+            "Includes System Access. Alerts are logged in Blackline Live for post-shift review and compliance reporting. Escalation uses two-way text over satellite.";
         }
-
-        addOns.push({
-          name: "Blackline Vision custom analytics",
-          reason:
-            "Adds tailored dashboards and predictive insights on top of standard reports for long-term remote operations.",
-        });
       }
 
       // EXO / EXO Gamma
@@ -1075,53 +957,32 @@
         deviceKey === "EXO 8 Gamma Area Monitor (Cellular)" ||
         deviceKey === "EXO 8 Gamma Area Monitor (Satellite)"
       ) {
+        planName = "System Access";
+
         if (alertMonitoring === "External") {
-          planName = "System Access + Blackline 24/7 Monitored Plan";
           planSummary =
-            "Blackline’s Safety Operations Center handles EXO alerts around the clock, which is ideal for high-consequence or public-facing risks.";
+            "Includes System Access with Blackline Monitored. EXO alerts are monitored around the clock for rapid escalation.";
         } else if (alertMonitoring === "Internal") {
-          planName = "System Access + Self-Managed Protect Plan";
           planSummary =
-            "Your own supervisors or control room manage EXO alerts in Blackline Live, using real-time dashboards and maps.";
+            "Includes System Access with Self Monitoring. Your control room or supervisors manage live alerts through Blackline Live.";
         } else {
-          planName = "System Access (included)";
           planSummary =
-            "EXO sends live data and compliance information to Blackline Live so you can review exposure, usage and trends over time.";
+            "Includes System Access. Monitoring data and compliance reports are available in Blackline Live for review.";
         }
 
-        addOns.push({
-          name: "24/7 live monitoring (Blackline SOC)",
-          reason:
-            "Helpful if you don’t have internal staff watching alerts at all times, especially for incident response and HazMat use.",
-        });
-
-        if (
-          application === "Incident Response" ||
-          application === "Turnarounds & Shutdowns"
-        ) {
+        if (alertMonitoring === "External") {
           addOns.push({
-            name: "Push-to-Talk Collaboration",
+            name: "Blackline Monitored",
             reason:
-              "Allows teams to coordinate directly through EXO as a voice endpoint during active incidents or busy maintenance events.",
+              "Provides around-the-clock alert coverage when you need escalation beyond normal working hours.",
           });
         }
 
-        if (!deviceKey.includes("Satellite") && state.connectivity === "Satellite") {
+        if (application === "Fixed Site Monitoring" || application === "Ambient Monitoring") {
           addOns.push({
-            name: "Satellite module",
+            name: "Extended warranty",
             reason:
-              "Required if EXO needs to operate in off-grid locations without reliable cellular coverage.",
-          });
-        }
-
-        if (
-          application === "Fixed Site Monitoring" ||
-          application === "Ambient Monitoring"
-        ) {
-          addOns.push({
-            name: "Extended System Access + extended warranty",
-            reason:
-              "Makes sense for permanent or long-term installations where EXO will remain in service for many years.",
+              "Useful for long-term deployments where the device will remain in service for years.",
           });
         }
       }
@@ -1146,36 +1007,29 @@
         "Confined Space Entry",
         "Turnarounds & Shutdowns",
         "Incident Response",
-        "Radiation Detection & HazMat Response",
         "Lone Worker",
       ];
       const isHighRisk = highRiskApps.includes(application);
 
-      if (
-        deviceType === "Personal" &&
-        detection === "Multi-Gas" &&
-        isHighRisk
-      ) {
+      if (application === "Radiation Detection & HazMat Response") {
         notes.push(
-          "For this type of high-risk work, we assumed multi-gas protection on each wearable so workers are covered from multiple gas hazards."
+          "For radiation response, wearables do not provide gamma detection. We prioritized an EXO 8 Gamma area monitor as the primary solution and suggest wearables as a companion for personal gas and lone worker protection."
         );
       }
 
-      if (
-        deviceType === "Area" &&
-        detection === "Gas" &&
-        application !== "Radiation Detection & HazMat Response"
-      ) {
+      if (deviceType === "Personal" && detection === "Multi-Gas" && isHighRisk) {
         notes.push(
-          "We focused on gas-only detection for area monitoring, as gamma radiation is typically reserved for specialized HazMat scenarios."
+          "For this type of higher-risk work, we assumed multi-gas protection on each wearable so workers are covered from multiple gas hazards."
         );
       }
 
-      if (
-        deviceType === "Area" &&
-        detection === "Both" &&
-        application === "Radiation Detection & HazMat Response"
-      ) {
+      if (deviceType === "Area" && detection === "Gas" && application !== "Radiation Detection & HazMat Response") {
+        notes.push(
+          "We focused on gas-only detection for area monitoring, since gamma radiation is typically reserved for specialized HazMat scenarios."
+        );
+      }
+
+      if (deviceType === "Area" && detection === "Both" && application === "Radiation Detection & HazMat Response") {
         notes.push(
           "For radiation and HazMat response, we assumed you need both gas and gamma detection in a single area monitor."
         );
@@ -1185,54 +1039,54 @@
         notes.push(
           "Because you selected remote or off-grid locations, we assumed satellite connectivity is required to maintain visibility."
         );
+        notes.push(
+          "Satellite-connected configurations support alerting and two-way text communication. Voice calling features are not available over satellite."
+        );
       }
 
       if (responseUrgency === "Hours") {
         notes.push(
-          "You indicated that seeing events within a few hours is acceptable, so the recommended plan emphasizes strong reporting and compliance rather than second-by-second streaming."
+          "You indicated that seeing events within a few hours is acceptable, so the recommendation emphasizes reporting and compliance rather than rapid escalation."
         );
       } else if (responseUrgency === "Minutes") {
         notes.push(
-          "You indicated that seeing events within minutes matters, so the recommended plan supports near real-time visibility during the shift."
+          "You indicated that seeing events within minutes matters, so the recommendation supports near real-time visibility during the shift."
         );
       } else if (responseUrgency === "Seconds") {
         notes.push(
-          "You indicated that you need to know about events within seconds, so the recommended plan is geared toward rapid incident response and structured alert handling."
+          "You indicated that you need to know about events within seconds, so the recommendation is geared toward rapid incident response and structured alert handling."
         );
       }
 
       if (alertMonitoring === "None") {
         notes.push(
-          "You indicated that no one is watching alerts live, so the recommendation leans on compliance and reporting rather than 24/7 monitoring."
+          "You indicated that no one is watching alerts live, so the recommendation leans on reporting and review rather than 24/7 monitoring."
         );
       } else if (alertMonitoring === "Internal") {
         notes.push(
-          "You indicated that your own team will watch alerts during working hours, so the recommendation assumes an internal control room or supervisors using Blackline Live."
+          "You indicated that your own team will watch alerts during working hours, so the recommendation assumes internal monitoring via Blackline Live."
         );
       } else if (alertMonitoring === "External") {
         notes.push(
-          "You indicated you need someone watching 24/7, so the recommendation includes or suggests Blackline’s 24/7 monitoring service."
+          "You indicated you need someone watching 24/7, so the recommendation includes Blackline Monitored."
         );
       }
 
       if (wantsBundle) {
-        if (deviceKey.startsWith("EXO 8")) {
+        if (deviceKey && deviceKey.startsWith("EXO 8")) {
           notes.push(
-            "You indicated you want to protect both workers and the wider area, so we prioritized area monitoring and suggest personal wearables as a strong companion."
+            "You indicated you want to protect both workers and the wider area, so we prioritized area monitoring and suggest personal wearables as a companion."
           );
         } else {
           notes.push(
-            "You indicated you want to protect both workers and the wider area, so we prioritized personal protection and suggest area monitors as a strong companion."
+            "You indicated you want to protect both workers and the wider area, so we prioritized personal protection and suggest area monitors as a companion."
           );
         }
       }
 
-      if (
-        deviceKey === "G8 Multi-Gas Detector (Cellular)" &&
-        commsPreference === "Yes"
-      ) {
+      if (deviceKey === "G8 Multi-Gas Detector (Cellular)" && commsPreference === "Yes") {
         notes.push(
-          "You told us you’d like to replace existing radios or phones, so we highlighted G8’s optional Push-to-Talk capability as part of the recommendation."
+          "You indicated you want radio-style team communication on the device, so we highlighted G8’s optional Push-to-Talk capability."
         );
       }
 
@@ -1241,27 +1095,26 @@
 
     function getCompanionRecommendations(primaryKey, state) {
       const companions = [];
-      const isAreaPrimary = primaryKey.startsWith("EXO 8");
+      const isAreaPrimary = primaryKey && primaryKey.startsWith("EXO 8");
       const isPersonalPrimary =
-        primaryKey.includes("G6") ||
-        primaryKey.includes("G8") ||
-        primaryKey.includes("G7x");
+        primaryKey &&
+        (primaryKey.includes("G6") || primaryKey.includes("G8") || primaryKey.includes("G7x"));
 
-      const isSatellitePrimary = primaryKey.includes("(Satellite)");
-      const isCellularPrimary = primaryKey.includes("(Cellular)");
+      const isSatellitePrimary = primaryKey && primaryKey.includes("(Satellite)");
+      const isCellularPrimary = primaryKey && primaryKey.includes("(Cellular)");
 
       if (isAreaPrimary) {
         if (isSatellitePrimary) {
           companions.push({
             key: "G7x Multi-Gas Detector (Satellite)",
             reason:
-              "Pair EXO 8 Satellite with G7x wearables so remote or offshore workers have personal gas detection, lone-worker safety, and text-based communication over satellite.",
+              "Pair EXO with G7x wearables so remote workers have personal gas detection and lone worker protection. Satellite escalation uses two-way text, not voice.",
           });
         } else if (isCellularPrimary) {
           companions.push({
             key: "G8 Multi-Gas Detector (Cellular)",
             reason:
-              "Pair EXO 8 with G8 wearables so workers inside the monitored zone have personal protection, communications, and lone-worker monitoring over cellular.",
+              "Pair EXO with G8 wearables so workers in the monitored zone have personal protection and lone worker monitoring over cellular.",
           });
         }
       }
@@ -1282,38 +1135,190 @@
       return companions;
     }
 
+    // --- Email capture (HubSpot wiring intentionally not implemented yet) ---
+    function renderEmailCapture() {
+      return `
+        <div class="mt-10 border-t pt-8">
+          <h3 class="text-lg font-semibold text-blackline-dark mb-2">
+            Send me this configuration
+          </h3>
+          <p class="text-sm text-gray-600 mb-4">
+            We’ll email you a summary of your recommended solution.
+          </p>
+
+          <form id="solution-capture-form" class="space-y-4" onsubmit="submitSolutionForm(event)">
+            <input
+              type="email"
+              id="capture-email"
+              required
+              placeholder="Work email address"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blackline-red"
+            />
+
+            <button
+              type="submit"
+              class="px-6 py-3 bg-blackline-red text-white font-semibold rounded-lg hover:bg-[#851425]"
+            >
+              Send my configuration
+            </button>
+
+            <p id="capture-success" class="text-green-600 text-sm hidden">
+              Your configuration has been captured.
+            </p>
+          </form>
+        </div>
+      `;
+    }
+
+    function getFinalRecommendedDeviceKey() {
+      // Radiation hard guardrail
+      if (state.application === "Radiation Detection & HazMat Response") {
+        return state.connectivity === "Satellite"
+          ? "EXO 8 Gamma Area Monitor (Satellite)"
+          : "EXO 8 Gamma Area Monitor (Cellular)";
+      }
+
+      const mapKey = `${state.connectivity}|${state.deviceType}|${state.detection}`;
+      const rec = RECOMMENDATION_MAP[mapKey];
+      return rec ? rec.deviceKey : null;
+    }
+
+    function buildSolutionPayload(email) {
+      return {
+        email: email,
+        application: state.application,
+        protection: state.protection,
+        connectivity: state.connectivity,
+        deviceType: state.deviceType,
+        detection: state.detection,
+        responseUrgency: state.responseUrgency,
+        alertMonitoring: state.alertMonitoring,
+        commsPreference: state.commsPreference,
+        recommendedDevice: getFinalRecommendedDeviceKey(),
+        timestamp: new Date().toISOString(),
+      };
+    }
+
+    function submitSolutionForm(event) {
+      event.preventDefault();
+      const email = document.getElementById("capture-email").value.trim();
+      if (!email) return;
+
+      const payload = buildSolutionPayload(email);
+
+      // Placeholder: HubSpot integration to be added later.
+      // Current behavior: log payload to console.
+      console.log("Solution Finder payload:", payload);
+
+      document.getElementById("capture-success").classList.remove("hidden");
+    }
+
     function renderResult() {
+      // Hard guardrail: radiation always recommends EXO 8 Gamma, never a wearable
+      if (state.application === "Radiation Detection & HazMat Response") {
+        const gammaKey =
+          state.connectivity === "Satellite"
+            ? "EXO 8 Gamma Area Monitor (Satellite)"
+            : "EXO 8 Gamma Area Monitor (Cellular)";
+
+        const productDetails = PRODUCT_INFO[gammaKey];
+        const imageUrl = PRODUCT_IMAGES[gammaKey];
+        const productUrl = PRODUCT_URLS[gammaKey];
+
+        const specsHtml = productDetails.specs
+          .map(
+            (spec) => `
+          <li class="flex items-start">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blackline-red flex-shrink-0 mr-2 mt-1" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 10-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span>${spec}</span>
+          </li>
+        `
+          )
+          .join("");
+
+        const noteToDisplay =
+          state.connectivity === "Satellite"
+            ? "For radiation response in remote locations, EXO 8 Gamma provides gas plus gamma monitoring over satellite. Satellite supports alerting and two-way text, not voice."
+            : "For radiation response, EXO 8 Gamma provides gas plus integrated gamma monitoring with direct-to-cloud connectivity for rapid visibility and response.";
+
+        const assumptions = getAssumptionNotes(state, gammaKey);
+        const assumptionsHtml =
+          assumptions.length > 0
+            ? `
+          <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-lg">
+            <h3 class="text-sm font-semibold text-blackline-dark mb-1">
+              Why we made this recommendation
+            </h3>
+            <ul class="list-disc list-inside text-sm text-gray-700">
+              ${assumptions.map((n) => `<li>${n}</li>`).join("")}
+            </ul>
+          </div>
+        `
+            : "";
+
+        const companions = getCompanionRecommendations(gammaKey, state);
+        const companionsHtml =
+          companions.length > 0 ? renderCompanionDevices(companions) : "";
+
+        const { planName, planSummary, addOns } = getServiceRecommendation(gammaKey, state);
+        const serviceHtml = planName ? renderServicePlan(planName, planSummary, addOns) : "";
+
+        return `
+          <div class="text-center p-4 sm:p-8">
+            <h2 class="text-3xl font-bold text-blackline-dark mb-4">
+              Your recommended Blackline solution
+            </h2>
+
+            <div class="mb-6">
+              <img
+                src="${imageUrl}"
+                alt="${productDetails.name} Product Image"
+                class="mx-auto w-full max-w-xs h-auto rounded-xl shadow-xl object-contain border-2 border-blackline-red"
+                onerror="this.onerror=null; this.src='https://placehold.co/300x200/ccfbf1/000000?text=Image+Unavailable';"
+              />
+            </div>
+
+            <div class="bg-blackline-red text-white p-4 sm:p-6 rounded-lg shadow-xl mb-6">
+              <p class="text-xl font-light mb-1">Your recommended device is:</p>
+              <p class="text-4xl font-extrabold">${productDetails.name}</p>
+            </div>
+
+            <div class="text-left space-y-6">
+              <div class="bg-white p-4 sm:p-6 rounded-xl border border-gray-200 shadow-lg">
+                <h3 class="text-xl font-semibold text-blackline-dark mb-2">Device overview</h3>
+                <p class="text-gray-600">${productDetails.blurb}</p>
+              </div>
+
+              <div class="bg-white p-4 sm:p-6 rounded-xl border border-gray-200 shadow-lg">
+                <h3 class="text-xl font-semibold text-blackline-dark mb-3">Key specifications</h3>
+                <ul class="space-y-3 text-gray-700 list-none p-0">${specsHtml}</ul>
+              </div>
+
+              <div class="bg-red-50 border-l-4 border-blackline-red p-4 rounded-lg">
+                <p class="text-sm font-medium text-red-900">${noteToDisplay}</p>
+              </div>
+
+              ${serviceHtml}
+              ${assumptionsHtml}
+              ${companionsHtml}
+
+              <div class="pt-4 pb-2">
+                ${renderCTAs(productDetails.name, productUrl)}
+                ${renderEmailCapture()}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       const mapKey = `${state.connectivity}|${state.deviceType}|${state.detection}`;
       let recommendation = RECOMMENDATION_MAP[mapKey];
-
-      // Never recommend G6 for Lone Worker → upgrade to G8
-      if (
-        recommendation &&
-        recommendation.deviceKey === "G6 Single-Gas Detector" &&
-        state.application === "Lone Worker"
-      ) {
-        recommendation = {
-          deviceKey: "G8 Multi-Gas Detector (Cellular)",
-          note:
-            "For lone or remote workers, G8 provides both multi-gas protection and built-in lone-worker safety features that G6 does not offer.",
-        };
-      }
 
       if (!recommendation) {
         return `
           <div class="text-center p-4 sm:p-8">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-16 w-16 mx-auto text-blackline-red mb-4"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-                clip-rule="evenodd"
-              />
-            </svg>
             <h2 class="text-3xl font-bold text-blackline-dark mb-4">
               Your recommended Blackline solution
             </h2>
@@ -1326,27 +1331,41 @@
         `;
       }
 
+      // Lone Worker: never recommend G6, upgrade based on connectivity
+      if (
+        recommendation.deviceKey === "G6 Single-Gas Detector" &&
+        state.application === "Lone Worker"
+      ) {
+        if (state.connectivity === "Satellite") {
+          recommendation = {
+            deviceKey: "G7x Multi-Gas Detector (Satellite)",
+            note:
+              "For lone or remote workers in off-grid locations, G7x provides multi-gas protection and lone worker safety with satellite connectivity. Satellite supports alerting and two-way text, not voice.",
+          };
+        } else {
+          recommendation = {
+            deviceKey: "G8 Multi-Gas Detector (Cellular)",
+            note:
+              "For lone or remote workers, G8 provides multi-gas protection and built-in lone worker safety features that G6 does not offer.",
+          };
+        }
+      }
+
+      // Safety check: if Satellite selected, never recommend G8
+      if (state.connectivity === "Satellite" && recommendation.deviceKey === "G8 Multi-Gas Detector (Cellular)") {
+        recommendation = {
+          deviceKey: "G7x Multi-Gas Detector (Satellite)",
+          note:
+            "Because you selected remote or off-grid locations, we recommend the satellite-connected G7x for reliable visibility and two-way text escalation where cellular is unavailable.",
+        };
+      }
+
       const productDetails = PRODUCT_INFO[recommendation.deviceKey];
       let nameToDisplay = productDetails.name;
       let specsToDisplay = [...productDetails.specs];
       let noteToDisplay = recommendation.note;
 
-      // EXO 8 Gamma combined name
-      if (
-        state.application === "Radiation Detection & HazMat Response" &&
-        state.deviceType === "Area"
-      ) {
-        nameToDisplay = "EXO 8 Gamma Area Monitor (Cellular or Satellite)";
-        specsToDisplay = specsToDisplay.map((spec) => {
-          if (spec.startsWith("Connectivity:")) {
-            return "Connectivity: Integrated 4G cellular or optional Satellite via Iridium network.";
-          }
-          return spec;
-        });
-        noteToDisplay = "";
-      }
-
-      // G8 for CSE – pump
+      // G8 for CSE: add pumped cartridge note
       if (
         recommendation.deviceKey === "G8 Multi-Gas Detector (Cellular)" &&
         state.application === "Confined Space Entry"
@@ -1356,22 +1375,22 @@
           ...specsToDisplay,
         ];
         noteToDisplay =
-          "The G8 is required for its multi-gas capability and must be equipped with a pumped cartridge for confined space pre-entry checks.";
+          "G8 is recommended for multi-gas capability and must be equipped with a pumped cartridge for confined space pre-entry checks.";
       }
 
-      // G8 + commsPreference = Yes → adjust Communication spec line
+      // G8: if commsPreference Yes, strengthen comms spec line
       if (
         recommendation.deviceKey === "G8 Multi-Gas Detector (Cellular)" &&
         state.commsPreference === "Yes"
       ) {
         specsToDisplay = specsToDisplay.map((spec) =>
           spec.startsWith("Communication:")
-            ? "Communication: Optional Push-to-Talk lets G8 double as a primary team communication device, reducing the need for separate radios or phones."
+            ? "Communication: Optional Push-to-Talk (PTT) supports radio-style team communication on the device."
             : spec
         );
       }
 
-      // EXO for CSE – entry point
+      // EXO for CSE: entry point note
       if (
         (recommendation.deviceKey === "EXO 8 Area Monitor (Cellular)" ||
           recommendation.deviceKey === "EXO 8 Area Monitor (Satellite)") &&
@@ -1379,7 +1398,7 @@
         state.deviceType === "Area"
       ) {
         noteToDisplay =
-          "The EXO 8 is recommended for continuous area monitoring outside the confined space entrance (tripod required). Gas-only monitoring is typically sufficient for this use case.";
+          "EXO 8 is recommended for continuous monitoring outside the confined space entrance (tripod required). Gas-only monitoring is typically sufficient for this use case.";
       }
 
       // EXO for Turnarounds
@@ -1390,20 +1409,17 @@
         state.deviceType === "Area"
       ) {
         noteToDisplay =
-          "The EXO 8 is ideal for turnarounds, providing high-capacity, drop-and-go area coverage for gas hazards over the duration of the maintenance event.";
+          "EXO 8 is suitable for turnarounds, providing drop-and-go area coverage for gas hazards over the duration of the maintenance event.";
       }
 
       // Area / Fence-Line notes
-      if (
-        state.application === "Area / Fence-Line Monitoring" &&
-        state.deviceType === "Area"
-      ) {
+      if (state.application === "Area / Fence-Line Monitoring" && state.deviceType === "Area") {
         if (state.detection === "Gas") {
           noteToDisplay =
-            "The EXO 8 is the primary solution for wide-area or perimeter coverage, offering flexible deployment for gas hazards only.";
+            "EXO 8 is the primary solution for wide-area or perimeter coverage, offering flexible deployment for gas hazards.";
         } else if (state.detection === "Both") {
           noteToDisplay =
-            "The EXO 8 Gamma is the best choice where you need both gas hazards and gamma radiation detection along your perimeter or site boundary.";
+            "EXO 8 Gamma is the best choice where you need both gas hazards and gamma radiation detection along your perimeter or site boundary.";
         }
       }
 
@@ -1447,36 +1463,17 @@
         )
         .join("");
 
-      const companions = getCompanionRecommendations(
-        recommendation.deviceKey,
-        state
-      );
+      const companions = getCompanionRecommendations(recommendation.deviceKey, state);
       const companionsHtml =
         companions.length > 0 ? renderCompanionDevices(companions) : "";
 
-      const { planName, planSummary, addOns } = getServiceRecommendation(
-        recommendation.deviceKey,
-        state
-      );
+      const { planName, planSummary, addOns } = getServiceRecommendation(recommendation.deviceKey, state);
       const serviceHtml = planName
         ? renderServicePlan(planName, planSummary, addOns)
         : "";
 
       return `
         <div class="text-center p-4 sm:p-8">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-16 w-16 mx-auto text-blackline-red mb-4"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 10-1.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-              clip-rule="evenodd"
-            />
-          </svg>
-
           <h2 class="text-3xl font-bold text-blackline-dark mb-4">
             Your recommended Blackline solution
           </h2>
@@ -1496,25 +1493,16 @@
           </div>
 
           <div class="text-left space-y-6">
-            <!-- Device overview -->
             <div class="bg-white p-4 sm:p-6 rounded-xl border border-gray-200 shadow-lg">
-              <h3 class="text-xl font-semibold text-blackline-dark mb-2">
-                Device overview
-              </h3>
+              <h3 class="text-xl font-semibold text-blackline-dark mb-2">Device overview</h3>
               <p class="text-gray-600">${productDetails.blurb}</p>
             </div>
 
-            <!-- Key specs -->
             <div class="bg-white p-4 sm:p-6 rounded-xl border border-gray-200 shadow-lg">
-              <h3 class="text-xl font-semibold text-blackline-dark mb-3">
-                Key specifications
-              </h3>
-              <ul class="space-y-3 text-gray-700 list-none p-0">
-                ${specsHtml}
-              </ul>
+              <h3 class="text-xl font-semibold text-blackline-dark mb-3">Key specifications</h3>
+              <ul class="space-y-3 text-gray-700 list-none p-0">${specsHtml}</ul>
             </div>
 
-            <!-- Device-specific note (if any) -->
             ${
               noteToDisplay
                 ? `
@@ -1525,18 +1513,13 @@
                 : ""
             }
 
-            <!-- Service plan comes BEFORE assumptions -->
             ${serviceHtml}
-
-            <!-- Why we made this recommendation (assumptions) -->
             ${assumptionsHtml}
-
-            <!-- Companion devices -->
             ${companionsHtml}
 
-            <!-- CTAs -->
             <div class="pt-4 pb-2">
               ${renderCTAs(productDetails.name, productUrl)}
+              ${renderEmailCapture()}
             </div>
           </div>
         </div>
@@ -1553,10 +1536,7 @@
           </h4>
           <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
             ${addOns
-              .map(
-                (a) =>
-                  `<li><span class="font-semibold">${a.name}:</span> ${a.reason}</li>`
-              )
+              .map((a) => `<li><span class="font-semibold">${a.name}:</span> ${a.reason}</li>`)
               .join("")}
           </ul>
         </div>
@@ -1583,19 +1563,8 @@
             target="_blank"
             class="inline-flex items-center justify-center space-x-2 w-full sm:w-auto px-8 py-3 bg-blackline-dark text-white text-lg font-bold rounded-lg hover:bg-gray-700 transition-colors shadow-2xl shadow-blackline-dark/50"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span>Learn more</span>
           </a>
@@ -1605,15 +1574,8 @@
             target="_blank"
             class="inline-flex items-center justify-center space-x-2 w-full sm:w-auto px-8 py-3 bg-blackline-red text-white text-lg font-bold rounded-lg hover:bg-[#851425] transition-colors shadow-2xl shadow-blackline-red/50"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-6 w-6"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.772-1.548a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"
-              />
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.772-1.548a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
             </svg>
             <span>Contact safety experts</span>
           </a>
@@ -1631,15 +1593,8 @@
           target="_blank"
           class="inline-flex items-center justify-center space-x-2 w-full sm:w-auto px-8 py-3 bg-blackline-red text-white text-lg font-bold rounded-lg hover:bg-[#851425] transition-colors shadow-2xl shadow-blackline-red/50"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-6 w-6"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-          >
-            <path
-              d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.772-1.548a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"
-            />
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.772-1.548a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
           </svg>
           <span>Contact safety experts</span>
         </a>
@@ -1675,23 +1630,6 @@
                 class="inline-flex items-center text-sm font-semibold text-blackline-red hover:underline"
               >
                 View device details
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-4 w-4 ml-1"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M12.293 3.293a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L14 6.414V13a1 1 0 11-2 0V6.414L9.707 7.707A1 1 0 018.293 6.293l3-3z"
-                    clip-rule="evenodd"
-                  />
-                  <path
-                    fill-rule="evenodd"
-                    d="M3 5a2 2 0 012-2h4a1 1 0 010 2H5v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
               </a>
             </div>
           </div>
