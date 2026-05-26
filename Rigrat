@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackline Safety — Competitive Overview: EXO 8 vs BW RigRat</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
+
+  :root {
+    --bl-black: #101820;
+    --bl-red: #A6192E;
+    --bl-white: #FFFFFF;
+    --bl-black-800: #1E2A3A;
+    --bl-black-600: #3D5166;
+    --bl-black-200: #CDD6DE;
+    --bl-black-100: #E6EAED;
+    --bl-black-50: #F4F6F8;
+    --bl-gray-dark: #424242;
+    --bl-gray-mid: #9E9E9E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', 'Myriad Pro', 'Gill Sans', Arial, sans-serif;
+    background: #c8c8c8;
+    padding: 30px;
+    color: var(--bl-black);
+  }
+
+  .page {
+    width: 794px;
+    margin: 0 auto 30px auto;
+    background: var(--bl-white);
+    overflow: hidden;
+  }
+
+  /* ── SHARED ─── */
+  .header {
+    background: var(--bl-black);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+  }
+  .logo-text { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: var(--bl-white); }
+  .logo-text span { color: var(--bl-red); }
+  .header-title-block { text-align: right; }
+  .header-title-block .co-label { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--bl-gray-mid); }
+  .header-title-block h1 { font-size: 24px; font-weight: 800; color: var(--bl-white); line-height: 1.1; }
+  .header-title-block h1 span { color: var(--bl-red); }
+  .red-bar { background: var(--bl-red); height: 4px; width: 100%; }
+
+  /* ── PAGE 1 ─── */
+  .page1-body { display: grid; grid-template-columns: 210px 1fr; min-height: 980px; }
+
+  .left-col { background: var(--bl-black); padding: 24px 20px; display: flex; flex-direction: column; gap: 22px; }
+
+  .product-img-box { background: #1a2535; border-radius: 4px; padding: 20px 16px; text-align: center; }
+  .product-img-box .hw-logo { font-size: 18px; font-weight: 800; color: var(--bl-red); letter-spacing: -0.5px; margin-bottom: 12px; }
+  .rigrat-graphic { width: 140px; height: 170px; margin: 0 auto; display: block; }
+  .product-label { margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--bl-white); letter-spacing: 1px; text-transform: uppercase; text-align: center; }
+  .product-sub { font-size: 10px; color: var(--bl-gray-mid); text-align: center; margin-top: 2px; }
+
+  .left-section-title { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--bl-red); margin-bottom: 8px; border-bottom: 1px solid var(--bl-black-600); padding-bottom: 4px; }
+
+  .left-list { list-style: none; }
+  .left-list li { font-size: 11px; color: var(--bl-black-200); padding: 3px 0 3px 12px; position: relative; line-height: 1.4; }
+  .left-list li::before { content: '›'; position: absolute; left: 0; color: var(--bl-red); font-weight: 700; }
+
+  .verticals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .vertical-pill { background: var(--bl-black-800); border: 1px solid var(--bl-black-600); border-radius: 3px; font-size: 10px; font-weight: 600; color: var(--bl-black-200); padding: 5px 6px; text-align: center; line-height: 1.3; }
+
+  .confidential { margin-top: auto; font-size: 9px; color: var(--bl-black-600); letter-spacing: 0.5px; text-transform: uppercase; }
+
+  .right-col { padding: 24px 26px; display: flex; flex-direction: column; gap: 20px; }
+
+  .section-heading { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bl-black); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .section-heading::after { content: ''; flex: 1; height: 2px; background: var(--bl-red); }
+
+  .about-box p { font-size: 12px; color: var(--bl-gray-dark); line-height: 1.6; margin-bottom: 10px; }
+  .about-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 6px; }
+  .about-meta span { font-size: 11px; color: var(--bl-gray-dark); }
+  .about-meta strong { color: var(--bl-black); font-weight: 700; }
+
+  .positioning-box p { font-size: 12px; color: var(--bl-gray-dark); line-height: 1.6; }
+
+  .sw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .sw-card { border-radius: 3px; padding: 14px; }
+  .sw-card.strengths { background: var(--bl-black-50); border-left: 3px solid var(--bl-black-600); }
+  .sw-card.weaknesses { background: #FEF2F4; border-left: 3px solid var(--bl-red); }
+  .sw-card .sw-title { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+  .strengths .sw-title { color: var(--bl-black-600); }
+  .weaknesses .sw-title { color: var(--bl-red); }
+  .sw-card ul { list-style: none; }
+  .sw-card ul li { font-size: 11px; color: var(--bl-gray-dark); padding: 3px 0 3px 14px; position: relative; line-height: 1.45; }
+  .strengths ul li::before { content: '+'; position: absolute; left: 0; font-weight: 700; color: var(--bl-black-600); }
+  .weaknesses ul li::before { content: '–'; position: absolute; left: 0; font-weight: 700; color: var(--bl-red); }
+
+  .probe-box { background: var(--bl-black); border-radius: 3px; padding: 14px 16px; }
+  .probe-box .probe-title { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bl-red); margin-bottom: 8px; }
+  .probe-box ol { padding-left: 16px; }
+  .probe-box ol li { font-size: 11px; color: var(--bl-black-200); padding: 3px 0; line-height: 1.45; }
+
+  /* ── PAGE 2 ─── */
+  .page2-header { background: var(--bl-black); display: grid; grid-template-columns: 1fr 100px 1fr; align-items: center; padding: 16px 28px; gap: 12px; }
+  .p2-name { font-size: 28px; font-weight: 800; color: var(--bl-white); letter-spacing: -1px; line-height: 1; }
+  .p2-name span { color: var(--bl-red); }
+  .p2-sub { font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--bl-gray-mid); margin-top: 2px; }
+  .p2-product-right { text-align: right; }
+  .p2-vs { text-align: center; }
+  .p2-vs .vs-text { font-size: 28px; font-weight: 800; color: var(--bl-red); }
+  .p2-vs .bl-logo { font-size: 10px; font-weight: 800; color: var(--bl-white); margin-bottom: 2px; }
+  .p2-vs .bl-logo span { color: var(--bl-red); }
+
+  .comp-table { width: 100%; border-collapse: collapse; }
+  .comp-table tr:nth-child(even) .cell-exo,
+  .comp-table tr:nth-child(even) .cell-rigrat { background: var(--bl-black-50); }
+
+  .comp-table td { padding: 10px 14px; vertical-align: top; font-size: 11px; line-height: 1.5; color: var(--bl-gray-dark); border-bottom: 1px solid var(--bl-black-100); }
+
+  .cell-exo { width: 36%; text-align: right; background: var(--bl-white); }
+  .cell-category { width: 28%; background: var(--bl-black) !important; text-align: center; vertical-align: middle; padding: 8px 10px !important; }
+  .cell-category .cat-label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bl-white); line-height: 1.3; margin-top: 5px; }
+  .cell-rigrat { width: 36%; background: var(--bl-white); }
+
+  .win { font-weight: 700; color: var(--bl-black); }
+  .lose { font-weight: 700; color: var(--bl-red); }
+
+  .tag-win { display: inline-block; background: var(--bl-red); color: var(--bl-white); font-size: 9px; font-weight: 700; letter-spacing: 0.5px; padding: 1px 6px; border-radius: 2px; text-transform: uppercase; margin-left: 4px; vertical-align: middle; }
+  .tag-lose { display: inline-block; background: var(--bl-black-600); color: var(--bl-white); font-size: 9px; font-weight: 700; letter-spacing: 0.5px; padding: 1px 6px; border-radius: 2px; text-transform: uppercase; margin-left: 4px; vertical-align: middle; }
+  .tag-neutral { display: inline-block; background: var(--bl-gray-mid); color: var(--bl-white); font-size: 9px; font-weight: 700; letter-spacing: 0.5px; padding: 1px 6px; border-radius: 2px; text-transform: uppercase; margin-left: 4px; vertical-align: middle; }
+
+  .note-bar { background: var(--bl-black-50); padding: 8px 28px; font-size: 10px; color: var(--bl-gray-mid); font-style: italic; border-top: 1px solid var(--bl-black-100); }
+
+  .page2-footer { background: var(--bl-black); padding: 10px 28px; display: flex; align-items: center; justify-content: space-between; }
+  .page2-footer .conf { font-size: 9px; color: var(--bl-black-600); letter-spacing: 1px; text-transform: uppercase; }
+  .page2-footer .date-ref { font-size: 9px; color: var(--bl-black-600); }
+
+  .icon-circle { width: 32px; height: 32px; background: var(--bl-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px auto; }
+
+  .print-btn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--bl-red);
+    color: var(--bl-white);
+    border: none;
+    border-radius: 4px;
+    padding: 12px 24px;
+    font-family: 'Barlow', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .print-btn:hover { background: #871225; }
+
+  @media print {
+    .print-btn { display: none; }
+    body { background: none; padding: 0; }
+    .page { margin: 0; width: 100%; page-break-after: always; }
+    .page:last-of-type { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ PAGE 1 ══════════════ -->
+<div class="page">
+  <div class="header">
+    <div class="logo-text">blackline<span>safety</span></div>
+    <div class="header-title-block">
+      <div class="co-label">Competitive Overview</div>
+      <h1>EXO 8 vs <span>BW™ RigRat</span></h1>
+    </div>
+  </div>
+  <div class="red-bar"></div>
+
+  <div class="page1-body">
+
+    <!-- LEFT -->
+    <div class="left-col">
+      <div class="product-img-box">
+        <div class="hw-logo">HONEYWELL</div>
+        <img src="https://aesolutions.com.au/media/products/Honeywell-BW-RigRat_with-Guard_front-low_for_product_page-webp.webp" style="width:140px;height:170px;object-fit:contain;display:block;margin:0 auto;" alt="Honeywell BW RigRat">
+        <div class="product-label">BW™ RigRat</div>
+        <div class="product-sub">Transportable Multi-gas Area Monitor</div>
+      </div>
+
+      <div>
+        <div class="left-section-title">Key BW Products</div>
+        <ul class="left-list">
+          <li>BW RigRat</li>
+          <li>BW Clip Series</li>
+          <li>BW Icon</li>
+          <li>AreaRAE / AreaRAE Pro</li>
+          <li>MultiRAE Series</li>
+          <li>QRAE / ToxiRAE</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="left-section-title">Target Verticals</div>
+        <div class="verticals-grid">
+          <div class="vertical-pill">Oil &amp; Gas</div>
+          <div class="vertical-pill">Petro&shy;chemical</div>
+          <div class="vertical-pill">Utilities</div>
+          <div class="vertical-pill">Emergency Response</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="left-section-title">Use Cases</div>
+        <ul class="left-list">
+          <li>Zone declassification</li>
+          <li>Turnarounds &amp; shutdowns</li>
+          <li>Confined space tasks</li>
+          <li>Routine maintenance</li>
+          <li>Fence line monitoring</li>
+          <li>Lone worker companion</li>
+        </ul>
+      </div>
+
+      <div class="confidential">Confidential — Internal Use Only</div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-col">
+
+      <div class="about-box">
+        <div class="section-heading">About Honeywell</div>
+        <p>Honeywell International Inc. is a diversified global industrial company with deep roots in sensing and safety technology. Their gas detection portfolio spans fixed, portable, and area monitoring products and benefits from strong brand recognition across oil &amp; gas, petrochemical, and utilities sectors. In 2023, sensing and safety technology generated $2.7 billion in revenue, approximately 7.35% of Honeywell's total revenue.</p>
+        <div class="about-meta">
+          <span><strong>HQ:</strong> Charlotte, NC, USA</span>
+          <span><strong>Founded:</strong> 1906</span>
+          <span><strong>Revenue:</strong> ~US$37B</span>
+          <span><strong>Employees:</strong> ~114,000</span>
+        </div>
+      </div>
+
+      <div class="positioning-box">
+        <div class="section-heading">Product Positioning</div>
+        <p>The BW RigRat is positioned as the most user-friendly transportable area monitor in its class, emphasising one-button simplicity and ease of grab-and-go deployment. Honeywell markets it heavily on its integration with the broader Honeywell Connected Worker ecosystem, including the Touchpoint Plus controller and RAE personal monitors, giving it strong incumbent advantage where Honeywell products are already deployed. It does not offer cellular connectivity or cloud-native data streaming, relying instead on mesh, Wi-Fi, or Bluetooth with additional accessory hardware for remote visibility.</p>
+      </div>
+
+      <div>
+        <div class="section-heading">Competitor Analysis</div>
+        <div class="sw-grid">
+
+          <div class="sw-card strengths">
+            <div class="sw-title">Genuine Strengths vs EXO 8</div>
+            <ul>
+              <li><strong>Lighter device:</strong> 8 kg vs EXO 8's 12.25 kg, meaningful advantage for frequent manual repositioning</li>
+              <li><strong>IP67 diffusion model:</strong> immersion-rated up to 1 m for 30 min, vs EXO 8's IP66</li>
+              <li><strong>Optional meteorological sensor:</strong> RAEMet measures wind speed, direction, temperature and humidity for toxic plume tracking</li>
+              <li><strong>Honeywell ecosystem incumbent:</strong> integrates with Touchpoint Plus controller and RAE personal monitors, strong advantage where Honeywell is already embedded</li>
+            </ul>
+          </div>
+
+          <div class="sw-card weaknesses">
+            <div class="sw-title">Weaknesses vs EXO 8</div>
+            <ul>
+              <li>Battery is only 8 weeks (56 days) vs EXO 8's 100 days, nearly half the runtime</li>
+              <li>No cellular connectivity; cannot connect to the cloud without additional mesh, Wi-Fi, or Bluetooth hardware infrastructure</li>
+              <li>No satellite option; cannot deploy to remote or offshore locations with reliable data transmission</li>
+              <li>Only 6 gas sensor slots vs EXO 8's 8, less detection flexibility on a single device</li>
+              <li>No gamma detection option at all; EXO 8 Gamma provides this capability</li>
+              <li>No 24/7 professional live monitoring service; no equivalent to Blackline's Safety Operations Center</li>
+              <li>No integrated analytics or automated compliance reporting platform</li>
+              <li>GPS is optional and only functional with specific radio module configurations</li>
+              <li>No indoor location capability</li>
+              <li>Remote monitoring requires purchasing additional hardware (Touchpoint Plus, RAEMet, etc.)</li>
+              <li>Bluetooth configuration limited to 5 m — technician must be physically at the device</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="probe-box">
+        <div class="probe-title">Probe Their Defenses</div>
+        <ol>
+          <li>How do you currently monitor your RigRats remotely, and what additional hardware did you have to purchase to make that possible?</li>
+          <li>What happens to your monitoring capability when you deploy to a remote site with no Wi-Fi or mesh infrastructure?</li>
+          <li>If a gas event occurs overnight, who is actively watching your area monitors and how are they alerted?</li>
+          <li>How many gas types do you need to monitor simultaneously, and does 6 sensors cover all your hazard scenarios?</li>
+          <li>Do any of your sites require gamma radiation detection alongside gas monitoring?</li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 2 ══════════════ -->
+<div class="page">
+  <div class="page2-header">
+    <div>
+      <div class="p2-name">EXO <span>8</span></div>
+      <div class="p2-sub">Blackline Safety · Area Monitor</div>
+    </div>
+    <div class="p2-vs">
+      <div class="bl-logo">blackline<span>safety</span></div>
+      <div class="vs-text">VS</div>
+    </div>
+    <div class="p2-product-right">
+      <div class="p2-name">BW™ RigRat</div>
+      <div class="p2-sub">Honeywell · Area Monitor</div>
+    </div>
+  </div>
+  <div class="red-bar"></div>
+
+  <table class="comp-table">
+
+    <!-- BATTERY AND POWER -->
+    <tr>
+      <td class="cell-exo">
+        <div class="win">100 days (diffusion) <span class="tag-win">Nearly 2× longer</span></div>
+        30 days in pump mode<br>
+        Optional IS trickle charging via solar panel or hardwire for indefinite runtime<br>
+        144 Ah LiFePO4 · ~12 hr charge time
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/><line x1="14" y1="11" x2="14" y2="13"/></svg>
+        </div>
+        <div class="cat-label">Battery &amp; Power</div>
+      </td>
+      <td class="cell-rigrat">
+        <div class="lose">Up to 8 weeks / 56 days (low-power model only)</div>
+        Other configurations vary — shorter runtime with comms enabled<br>
+        Optional SolarPak extends runtime but does not guarantee continuous operation<br>
+        26.4 Ah Li-ion · up to 18 hr charge time
+      </td>
+    </tr>
+
+    <!-- GAS & GAMMA DETECTION -->
+    <tr>
+      <td class="cell-exo">
+        <div class="win">Up to 8 gases <span class="tag-win">+2 more sensors</span></div>
+        Standard: 4 sensors / 5 gases<br>
+        Optional gas expansion module: 8 sensors / 8 gases<br>
+        21 configurable gas types: EC, MPS, NDIR, PID<br>
+        <div class="win" style="margin-top:5px;">Optional gamma detection <span class="tag-win">Exclusive</span></div>
+        Scintillation crystal · 1–200,000 µRem/hr · &gt;10 yr lifespan
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <div class="cat-label">Gas &amp; Gamma Detection</div>
+      </td>
+      <td class="cell-rigrat">
+        <div class="lose">Up to 6 gas sensor slots</div>
+        Sensor types: EC, PID, IR, Catalytic Bead<br>
+        15+ sensor options for toxic, O₂ and LEL gases<br>
+        <div class="lose" style="margin-top:5px;">No gamma detection — option does not exist</div>
+      </td>
+    </tr>
+
+    <!-- CONNECTIVITY AND LOCATION -->
+    <tr>
+      <td class="cell-exo">
+        <div class="win">4G LTE cellular</div>
+        219 countries · 381 wireless carriers · internal antenna<br>
+        Optional Iridium satellite module for remote and offshore deployments<br>
+        Bluetooth 4.2 BR/BLE<br>
+        Over-the-air firmware and configuration updates<br>
+        No maximum number of connected devices<br>
+        <div class="win" style="margin-top:5px;">Multi-constellation GPS</div>
+        GPS/QZSS, Galileo, BeiDou · 72-channel · 5 m accuracy<br>
+        Optional indoor location beacons
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="cat-label">Connectivity &amp; Location</div>
+      </td>
+      <td class="cell-rigrat">
+        <div class="lose">No cellular connectivity</div>
+        <div class="lose">No satellite option</div>
+        Bluetooth LE default, 5 m range (configuration only)<br>
+        Optional mesh: up to 300 m (868-900 MHz) or 150 m (2.4 GHz)<br>
+        Optional Wi-Fi: up to 50 m range<br>
+        All remote monitoring requires additional hardware purchases<br>
+        <div class="lose" style="margin-top:5px;">GPS optional — only works with specific radio modules</div>
+        No indoor location capability
+      </td>
+    </tr>
+
+    <!-- WEIGHT AND PORTABILITY -->
+    <tr>
+      <td class="cell-exo">
+        <div style="font-weight:700;color:var(--bl-black);">12.25 kg (27 lbs)</div>
+        Rugged aluminum, plastic and rubberized bumper housing<br>
+        Survey tripod, standoff base, and universal mount accessories available
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><path d="M5 8h14M5 8a2 2 0 1 0 0-4h14a2 2 0 1 0 0 4M5 8l1 12h12l1-12"/></svg>
+        </div>
+        <div class="cat-label">Weight &amp; Portability</div>
+      </td>
+      <td class="cell-rigrat">
+        <div class="win">8 kg (17.6 lbs)</div>
+        Handles and carrying strap for easy transport<br>
+        Optional protective cage for impact resistance
+      </td>
+    </tr>
+
+    <!-- DURABILITY -->
+    <tr>
+      <td class="cell-exo">
+        <div class="win">IP66, dust-tight with strong water jet protection</div>
+        Operating temp: -20°C to +50°C<br>
+        Storage temp: -40°C to +60°C
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="cat-label">Durability &amp; Environment</div>
+      </td>
+      <td class="cell-rigrat">
+        IP65 pumped · <span class="win">IP67 diffusion — immersion rated</span><br>
+        Pumped operating temp: -20°C to +60°C<br>
+        <div class="win" style="margin-top:4px;">Diffusion operating temp: -40°C to +60°C</div>
+        Note: temperature advantage applies in arctic or extreme cold environments
+      </td>
+    </tr>
+
+    <!-- METEOROLOGICAL -->
+    <tr>
+      <td class="cell-exo">
+        <div class="lose">No meteorological sensor option available</div>
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
+        </div>
+        <div class="cat-label">Meteorological Sensor</div>
+      </td>
+      <td class="cell-rigrat">
+        <div class="win">Optional RAEMet sensor</div>
+        Measures wind speed &amp; direction, temperature, relative humidity<br>
+        Enables toxic plume tracking and spread prediction
+      </td>
+    </tr>
+
+    <!-- EASE OF DEPLOYMENT -->
+    <tr>
+      <td class="cell-exo">
+        <div class="win">Power up for instant connected use <span class="tag-win">Drop &amp; Go</span></div>
+        Less than 4 minutes to full deployment<br>
+        No antennas, repeaters, or dedicated host computers required<br>
+        Over-the-air configuration and firmware updates from any location
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="cat-label">Ease of Deployment</div>
+      </td>
+      <td class="cell-rigrat">
+        One-button power-on for basic standalone use<br>
+        Configuration via smartphone app; must be within 5 m of device<br>
+        Connected use requires additional hardware: Touchpoint Plus, mesh nodes, or Wi-Fi AP<br>
+        <div class="lose" style="margin-top:4px;">Setup complexity scales significantly for any networked deployment</div>
+      </td>
+    </tr>
+
+    <!-- MONITORING -->
+    <tr>
+      <td class="cell-exo">
+        <div class="win">Optional 24/7 live monitoring <span class="tag-win">Exclusive</span></div>
+        Blackline Safety Operations Center — trained safety agents<br>
+        Alarm Receiving Center (ARC) option<br>
+        Blackline Live — real-time alert management with live map views<br>
+        Data streamed every 5 seconds during active alert events<br>
+        Optional self-monitoring by company personnel
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="cat-label">Monitoring</div>
+      </td>
+      <td class="cell-rigrat">
+        <div class="lose">No 24/7 professional monitoring service available</div>
+        Remote monitoring possible via Honeywell software; requires Touchpoint Plus controller (additional hardware)<br>
+        Self-monitoring only — no outsourced safety operations support
+      </td>
+    </tr>
+
+    <!-- SOFTWARE & ANALYTICS -->
+    <tr>
+      <td class="cell-exo">
+        <div class="win">Blackline Live — cloud-native, real-time</div>
+        Map-based alert management accessible from any device<br>
+        <div class="win" style="margin-top:4px;">Blackline Analytics</div>
+        Automated compliance dashboards, charts, and reports<br>
+        Integrated across EXO 8 and G7 wearable devices
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="cat-label">Software &amp; Analytics</div>
+      </td>
+      <td class="cell-rigrat">
+        Honeywell remote monitoring software; requires additional connectivity hardware<br>
+        Basic calibration records, gas readings, alarm history<br>
+        <div class="lose">No integrated analytics or automated compliance reporting</div>
+      </td>
+    </tr>
+
+    <!-- WARRANTY -->
+    <tr>
+      <td class="cell-exo">
+        <div class="win">3 years hardware warranty</div>
+        Lifetime sensor warranty for duration of system access<br>
+        Full comprehensive warranty for full lease term
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div class="cat-label">Warranty</div>
+      </td>
+      <td class="cell-rigrat">
+        <div class="lose">2 years hardware</div>
+        2 years for LEL, CO, H₂S and O₂ sensors<br>
+        1 year for all other sensors<br>
+        No comprehensive lease warranty option
+      </td>
+    </tr>
+
+    <!-- USER INTERFACE -->
+    <tr>
+      <td class="cell-exo">
+        <div class="win">Dual 3.4" 64-colour LCD displays <span class="tag-win">Dual screen</span></div>
+        Screen 1: Live gas readings · Screen 2: Dashboard (bump/cal status, messages, time)<br>
+        Three-button keypad · SOS latch · 7-language support<br>
+        110 dB sounder @ 30 cm
+      </td>
+      <td class="cell-category">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="cat-label">User Interface</div>
+      </td>
+      <td class="cell-rigrat">
+        Single 3.5" TFT colour LCD (240×320)<br>
+        One-button operation · LED alarm indicators (red/yellow/green)<br>
+        Display shield for visibility in rain and snow<br>
+        108 dB alarm @ 1 m
+      </td>
+    </tr>
+
+  </table>
+
+  <div class="note-bar">
+    This comparison is for informational purposes only. While we strive for accuracy, product details may change. Verify all information independently. Blackline Safety is not liable for any errors or variations in product performance.
+  </div>
+
+  <div class="page2-footer">
+    <div class="conf">Confidential — For Internal Distribution Only</div>
+    <div style="font-size:13px;font-weight:800;color:var(--bl-white);">blackline<span style="color:var(--bl-red);">safety</span></div>
+    <div class="date-ref">2025 · EXO8-RIGRAT-R2</div>
+  </div>
+</div>
+
+<button class="print-btn" onclick="window.print()">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  Print / Save as PDF
+</button>
+
+</body>
+</html>
