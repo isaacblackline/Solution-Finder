@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackline Safety: Conversation Intelligence Framework</title>
+<style>
+:root {
+  --black:     #101820;
+  --b800:      #1E2A3A;
+  --b700:      #2C3E52;
+  --b600:      #3D5166;
+  --b500:      #526880;
+  --b400:      #7A91A5;
+  --b300:      #A5B5C2;
+  --b200:      #CDD6DE;
+  --b100:      #E6EAED;
+  --b50:       #F4F6F8;
+  --red:       #A6192E;
+  --r900:      #6B0D1C;
+  --r700:      #96162A;
+  --r500:      #C0314A;
+  --r400:      #D05570;
+  --r300:      #DE8096;
+  --r200:      #EBACBA;
+  --r100:      #F5D2D9;
+  --r50:       #FBECEE;
+  --white:     #FFFFFF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--b50);color:var(--black);font-family:'Myriad Pro','Gill Sans MT','Century Gothic','Trebuchet MS',Arial,sans-serif;font-size:15px;line-height:1.6;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);border-bottom:1px solid var(--b100);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:52px;}
+.nbrand{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;color:var(--black);}
+.nbrand .dot{color:var(--red);font-size:20px;line-height:1;}
+.nbrand .divider{color:var(--b200);}
+.nbrand .sub{color:var(--b400);font-weight:400;letter-spacing:.02em;text-transform:none;font-size:13px;}
+.nlinks{display:flex;gap:2px;}
+.nlinks a{color:var(--b400);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:4px;transition:all .15s;}
+.nlinks a:hover{color:var(--black);background:var(--b50);}
+
+/* LAYOUT */
+.wrap{max-width:1080px;margin:0 auto;padding:0 48px;}
+section{border-bottom:1px solid var(--b100);background:var(--white);}
+section.alt{background:var(--b50);}
+
+/* SECTION LABELS */
+.slabel{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.stitle{font-size:32px;font-weight:700;line-height:1.15;color:var(--black);margin-bottom:14px;}
+.sintro{font-size:15px;color:var(--b500);max-width:640px;line-height:1.75;margin-bottom:40px;}
+
+/* HERO */
+#hero .wrap{padding-top:80px;padding-bottom:72px;}
+.h-eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:18px;}
+.h-title{font-size:52px;font-weight:700;line-height:1.08;max-width:720px;margin-bottom:20px;color:var(--black);}
+.h-title .acc{color:var(--red);}
+.h-sub{font-size:17px;color:var(--b500);max-width:520px;line-height:1.7;margin-bottom:52px;}
+.stats{display:flex;gap:56px;flex-wrap:wrap;}
+.stat-n{font-size:44px;font-weight:700;line-height:1;margin-bottom:4px;color:var(--black);}
+.stat-n .acc{color:var(--red);}
+.stat-l{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--b400);}
+
+/* CVF */
+#state .wrap{padding-top:64px;padding-bottom:64px;}
+.cvf{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.cvf-card{background:var(--white);border:1px solid var(--b100);border-radius:8px;padding:28px;}
+.cvf-card.fut{border-color:var(--r200);background:var(--r50);}
+.cvf-h{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--b400);margin-bottom:18px;}
+.cvf-card.fut .cvf-h{color:var(--r700);}
+.cvf-i{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;font-size:13.5px;color:var(--b600);line-height:1.5;}
+.cvf-card.fut .cvf-i{color:var(--black);}
+.cvf-dot{width:5px;height:5px;border-radius:50%;background:var(--b200);flex-shrink:0;margin-top:7px;}
+.cvf-card.fut .cvf-dot{background:var(--red);}
+
+/* ARCHITECTURE */
+#arch .wrap{padding-top:64px;padding-bottom:64px;}
+.arch-row{display:flex;align-items:stretch;gap:0;}
+.arch-box{flex:1;background:var(--white);border:1px solid var(--b100);border-radius:8px;padding:24px;}
+.arch-arr{display:flex;align-items:center;padding:0 12px;color:var(--red);font-size:22px;flex-shrink:0;}
+.arch-n{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:6px;}
+.arch-name{font-size:17px;font-weight:700;margin-bottom:9px;color:var(--black);}
+.arch-sub{font-size:12px;color:var(--b500);line-height:1.55;margin-bottom:14px;}
+.arch-list{display:flex;flex-direction:column;gap:5px;}
+.arch-item{background:var(--b50);border-left:2px solid var(--red);border-radius:0 4px 4px 0;padding:7px 10px;font-size:11.5px;color:var(--b600);}
+.arch-note{margin-top:24px;background:var(--r50);border:1px solid var(--r200);border-radius:6px;padding:14px 18px;font-size:13px;color:var(--b700);line-height:1.6;}
+.arch-note-list{margin-top:10px;padding-left:18px;display:flex;flex-direction:column;gap:6px;}
+.arch-note-list li{font-size:13px;color:var(--b700);line-height:1.6;}
+.arch-note strong{color:var(--red);}
+
+/* SIGNAL MAP */
+#tax .wrap{padding-top:64px;padding-bottom:64px;}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
+.pill{padding:5px 14px;border-radius:100px;font-size:11.5px;font-weight:600;border:1.5px solid var(--b200);background:transparent;color:var(--b500);cursor:pointer;transition:all .15s;letter-spacing:.02em;}
+.pill:hover{border-color:var(--b400);color:var(--black);}
+.pill.on{background:var(--red);border-color:var(--red);color:var(--white);}
+.pill.all-p.on{background:var(--black);border-color:var(--black);color:var(--white);}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;}
+.tc{background:var(--white);border:1px solid var(--b100);border-radius:8px;padding:18px;position:relative;transition:opacity .25s,border-color .25s,border-width .25s;}
+.tc.dim{opacity:.15;}
+.tc.lit{border-color:var(--red);outline:1px solid var(--red);outline-offset:-1px;}
+.tc-n{font-size:10px;font-weight:700;color:var(--b300);letter-spacing:.12em;margin-bottom:5px;}
+.tc-name{font-size:14px;font-weight:700;color:var(--black);margin-bottom:6px;line-height:1.3;}
+.tc-desc{font-size:12px;color:var(--b500);line-height:1.5;margin-bottom:8px;}
+.tc-why{font-size:11px;color:var(--red);font-style:italic;margin-bottom:10px;line-height:1.4;}
+.tc-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.tag{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:.05em;}
+.t-dg{background:#FDEAEC;color:#871225;}
+.t-pm{background:#FCEEF1;color:#96162A;}
+.t-br{background:#FDF4F5;color:#96162A;}
+.t-sl{background:#F8D7DB;color:#6B0D1C;}
+.t-cs{background:#E8EDF1;color:#2C3E52;}
+.t-pr{background:#EBF0F4;color:#1E2A3A;}
+.t-ch{background:#F0F4F7;color:#2C3E52;}
+.t-da{background:#E6EAED;color:#1E2A3A;}
+.t-sw{background:#DDE3E8;color:#101820;}
+.t-ux{background:#FBF0F2;color:#871225;}
+
+/* DISTRIBUTION */
+#dist .wrap{padding-top:64px;padding-bottom:64px;}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.dc{background:var(--white);border:1px solid var(--b100);border-radius:8px;padding:24px;}
+.dc-lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.dc-title{font-size:16px;font-weight:700;margin-bottom:8px;color:var(--black);}
+.dc-desc{font-size:13px;color:var(--b500);line-height:1.6;margin-bottom:10px;}
+.dc-note{font-size:11.5px;color:var(--b500);font-style:italic;line-height:1.5;border-top:1px solid var(--b100);padding-top:10px;margin-top:10px;}
+
+/* QUALITY */
+#quality .wrap{padding-top:64px;padding-bottom:64px;}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.qc{background:var(--white);border:1px solid var(--b100);border-radius:8px;padding:20px 24px;display:flex;gap:14px;align-items:flex-start;}
+.qnum{font-size:34px;font-weight:700;color:var(--b200);line-height:1;flex-shrink:0;width:36px;}
+.qtitle{font-size:14px;font-weight:700;margin-bottom:5px;color:var(--black);}
+.qdesc{font-size:13px;color:var(--b500);line-height:1.6;}
+
+/* ROADMAP */
+#roadmap .wrap{padding-top:64px;padding-bottom:64px;}
+.phases{display:flex;flex-direction:column;gap:0;position:relative;}
+.phases::before{content:'';position:absolute;left:20px;top:20px;bottom:20px;width:2px;background:var(--b100);}
+.phase{display:flex;gap:20px;align-items:flex-start;padding-bottom:22px;}
+.phdot{width:42px;height:42px;border-radius:50%;background:var(--white);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--red);flex-shrink:0;z-index:1;position:relative;}
+.phbox{background:var(--white);border:1px solid var(--b100);border-radius:8px;padding:18px 22px;flex:1;}
+.phhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:8px;}
+.phtitle{font-size:15px;font-weight:700;color:var(--black);}
+.phtime{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--b400);background:var(--b50);padding:3px 10px;border-radius:100px;}
+.phdesc{font-size:13px;color:var(--b500);line-height:1.6;margin-bottom:10px;}
+.phtasks{display:flex;flex-wrap:wrap;gap:5px;}
+.phtask{font-size:11px;background:var(--b50);color:var(--b600);padding:3px 9px;border-radius:3px;border-left:2px solid var(--red);}
+
+/* OPEN QUESTIONS */
+#oq .wrap{padding-top:64px;padding-bottom:64px;}
+.oqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;}
+.oqi{background:var(--white);border:1px solid var(--b100);border-left:3px solid var(--red);border-radius:0 6px 6px 0;padding:14px 18px;font-size:13.5px;color:var(--b600);line-height:1.55;}
+
+/* FOOTER */
+footer{text-align:center;padding:36px 48px;font-size:11px;color:var(--b300);letter-spacing:.06em;text-transform:uppercase;border-top:1px solid var(--b100);background:var(--white);}
+
+/* EXPAND BUTTON */
+.tc-expand{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:4px;border:1px solid var(--b200);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--b400);transition:all .15s;padding:0;}
+.tc-expand:hover{border-color:var(--red);color:var(--red);background:var(--r50);}
+
+/* MODAL */
+#modal-overlay{display:none;position:fixed;inset:0;background:rgba(16,24,32,.55);z-index:1000;align-items:center;justify-content:center;padding:40px;}
+#modal-overlay.open{display:flex;}
+#modal-box{background:var(--white);border-radius:12px;max-width:600px;width:100%;max-height:82vh;overflow-y:auto;padding:32px;position:relative;border:1px solid var(--b100);}
+#modal-close{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:6px;border:1px solid var(--b200);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--b500);transition:all .15s;padding:0;}
+#modal-close:hover{border-color:var(--red);color:var(--red);background:var(--r50);}
+.m-num{font-size:10px;font-weight:700;color:var(--b300);letter-spacing:.12em;margin-bottom:6px;}
+.m-name{font-size:22px;font-weight:700;color:var(--black);margin-bottom:12px;line-height:1.25;padding-right:32px;}
+.m-desc{font-size:14px;color:var(--b600);line-height:1.65;margin-bottom:10px;}
+.m-why{font-size:12px;color:var(--red);font-style:italic;margin-bottom:14px;line-height:1.5;}
+.m-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--b100);}
+.m-stitle{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--b400);margin-bottom:10px;margin-top:20px;}
+.m-signals{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px;}
+.m-signals li{font-size:13px;color:var(--b600);padding:9px 12px;background:var(--b50);border-left:2px solid var(--red);border-radius:0 4px 4px 0;line-height:1.5;font-style:italic;}
+
+/* RESPONSIVE */
+@media(max-width:720px){
+  .nlinks{display:none;}
+  .h-title{font-size:36px;}
+  .stitle{font-size:26px;}
+  .cvf,.arch-row{flex-direction:column;}
+  .arch-arr{transform:rotate(90deg);justify-content:center;padding:8px 0;}
+  .stats{gap:32px;}
+  .wrap{padding:0 24px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nbrand">
+    <span class="dot">▪</span>
+    Blackline Safety
+    <span class="divider">:</span>
+    <span class="sub">Conversation Intelligence Framework</span>
+  </div>
+  <div class="nlinks">
+    <a href="#hero">Overview</a>
+    <a href="#state">Current vs Future</a>
+    <a href="#arch">Architecture</a>
+    <a href="#tax">Signal Map</a>
+    <a href="#dist">Distribution</a>
+    <a href="#quality">Quality</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="h-eyebrow">Marketing Intelligence Initiative, 2026</div>
+    <h1 class="h-title">From recordings<br>to <span class="acc">revenue intelligence</span></h1>
+    <p class="h-sub">A framework for turning Blackline's sales conversation library into structured, audience-specific market intelligence: automated, credible, and always current.</p>
+    <div class="stats">
+      <div><div class="stat-n">200<span class="acc">+</span></div><div class="stat-l">Calls per week</div></div>
+      <div><div class="stat-n">10</div><div class="stat-l">Audience teams</div></div>
+      <div><div class="stat-n">18</div><div class="stat-l">Signal categories</div></div>
+      <div><div class="stat-n">3</div><div class="stat-l">Architecture layers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT VS FUTURE -->
+<section id="state" class="alt">
+  <div class="wrap">
+    <div class="slabel">The opportunity</div>
+    <h2 class="stitle">The gap between what's recorded and what's known</h2>
+    <p class="sintro">Blackline has one of the most valuable datasets in its category, hundreds of hours of unfiltered customer conversation every week. Almost none of it is being used as intelligence.</p>
+    <div class="cvf">
+      <div class="cvf-card">
+        <div class="cvf-h">Today: Chorus as a coaching tool</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>Calls recorded but insight stays locked in the recordings</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>Keyword trackers surface mentions without context</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>Cannot distinguish customer-initiated vs. rep-prompted statements</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>Internal jargon accumulates, mistaken for customer voice</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>Institutional knowledge leaves when people leave</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>No systematic distribution to any of the ten teams that would benefit</div>
+      </div>
+      <div class="cvf-card fut">
+        <div class="cvf-h">Future state: Chorus as an intelligence source</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>Every transcript automatically read and structured into tagged insights</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>Prompted vs. unprompted flagged on every exact customer quote</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>18 signal categories mapped to specific team needs</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>Team-specific reports delivered on a set schedule</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>Ask the engine a question, get real quotes from real calls</div>
+        <div class="cvf-i"><div class="cvf-dot"></div>Rolling trend view that distinguishes signal from noise</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="arch">
+  <div class="wrap">
+    <div class="slabel">How it works</div>
+    <h2 class="stitle">Three-layer architecture</h2>
+    <p class="sintro">The system separates reading from analysis. Each transcript is processed individually, which keeps things manageable at scale, then the structured output feeds reports and the query engine.</p>
+    <div class="arch-row">
+      <div class="arch-box">
+        <div class="arch-n">Layer 01: Input</div>
+        <div class="arch-name">Raw transcripts</div>
+        <div class="arch-sub">Chorus API delivers transcripts automatically. No manual uploads. Call details attached at source. Full transcripts are stored permanently alongside extracted data.</div>
+        <div class="arch-list">
+          <div class="arch-item">Chorus API connection (push or pull)</div>
+          <div class="arch-item">Call type, rep, date, customer segment</div>
+          <div class="arch-item">Deal stage and outcome details</div>
+          <div class="arch-item">Full transcript stored as source of truth</div>
+        </div>
+      </div>
+      <div class="arch-arr">→</div>
+      <div class="arch-box">
+        <div class="arch-n">Layer 02: Processing</div>
+        <div class="arch-name">Structured insight</div>
+        <div class="arch-sub">Claude reads each transcript using focused prompts. Returns exact quotes with surrounding conversational context. Every quote is then verified against the source transcript before being stored.</div>
+        <div class="arch-list">
+          <div class="arch-item">One Claude API call per transcript</div>
+          <div class="arch-item">Reads across all 18 signal categories</div>
+          <div class="arch-item">Exact quotes plus surrounding exchange</div>
+          <div class="arch-item">Automated quote verification against source</div>
+        </div>
+      </div>
+      <div class="arch-arr">→</div>
+      <div class="arch-box">
+        <div class="arch-n">Layer 03: Output</div>
+        <div class="arch-name">Reports and query engine</div>
+        <div class="arch-sub">A scheduler queries the database on each team's set frequency, sends the data to Claude for formatting, and delivers the report. Claude generates; the system sends.</div>
+        <div class="arch-list">
+          <div class="arch-item">Scheduled job queries database by team</div>
+          <div class="arch-item">Claude formats the report, system sends it</div>
+          <div class="arch-item">Rolling trend analysis across any date range</div>
+          <div class="arch-item">Plain-language query interface on demand</div>
+        </div>
+      </div>
+    </div>
+    <div class="arch-note"><strong>Four things worth understanding clearly.</strong><ol class="arch-note-list"><li><strong>Scale:</strong> Claude processes one transcript at a time. It has no memory between sessions, which is fine — the database is the memory.</li><li><strong>Quote accuracy:</strong> Every extracted quote is automatically checked against the source transcript. If it can't be found, it's flagged before it reaches a report.</li><li><strong>Context:</strong> The extraction captures surrounding conversation, not just the quote in isolation. The full transcript is always stored and always one click away.</li><li><strong>Sending reports:</strong> Claude generates the content. A scheduler and delivery tool (email, Teams, portal) handle the actual sending on whatever frequency each team needs.</li></ol></div>
+  </div>
+</section>
+
+<!-- TAXONOMY -->
+<section id="tax" class="alt">
+  <div class="wrap">
+    <div class="slabel">Signal map</div>
+    <h2 class="stitle">18 signal categories, filter by team</h2>
+    <p class="sintro">Every transcript is read across all 18 signal categories, including a catch-all for anything that doesn't fit neatly elsewhere. Click a team to see which categories apply to them. Teams not listed here can be added as the system grows. These categories are a starting point, not a ceiling.</p>
+    <div class="filters">
+      <button class="pill all-p on" data-team="all">All categories</button>
+      <button class="pill" data-team="dg">Demand Gen</button>
+      <button class="pill" data-team="pm">Product Marketing</button>
+      <button class="pill" data-team="br">Brand &amp; Creative</button>
+      <button class="pill" data-team="sl">Sales</button>
+      <button class="pill" data-team="cs">Customer Success</button>
+      <button class="pill" data-team="pr">Product</button>
+      <button class="pill" data-team="ch">Channel Partners</button>
+      <button class="pill" data-team="da">Data &amp; Analytics</button>
+      <button class="pill" data-team="sw">Software</button>
+      <button class="pill" data-team="ux">UX</button>
+    </div>
+    <div class="tgrid">
+
+      <div class="tc" data-teams="dg,pm,br,sl,pr">
+        <div class="tc-n">01</div>
+        <div class="tc-name">Customer Problem Language</div>
+        <div class="tc-desc">How customers describe their safety challenges before Blackline language has been introduced, unprompted statements only.</div>
+        <div class="tc-why">Your most valuable marketing asset. The copy that makes a prospect feel seen.</div>
+        <div class="tc-tags"><span class="tag t-dg">Demand Gen</span><span class="tag t-pm">Prod. Marketing</span><span class="tag t-br">Brand</span><span class="tag t-sl">Sales</span><span class="tag t-pr">Product</span></div>
+      </div>
+
+      <div class="tc" data-teams="dg,sl,pm,pr">
+        <div class="tc-n">02</div>
+        <div class="tc-name">Decision Drivers</div>
+        <div class="tc-desc">Stated reasons a customer chose to evaluate, buy, or renew: incident-driven, regulatory, leadership mandate, expansion from pilot.</div>
+        <div class="tc-why">Reveals what actually closes deals vs. what the team thinks closes deals.</div>
+        <div class="tc-tags"><span class="tag t-dg">Demand Gen</span><span class="tag t-sl">Sales</span><span class="tag t-pm">Prod. Marketing</span><span class="tag t-pr">Product</span></div>
+      </div>
+
+      <div class="tc" data-teams="dg,pr,pm,sl">
+        <div class="tc-n">03</div>
+        <div class="tc-name">Market Context and Trigger Events</div>
+        <div class="tc-desc">Why now? What changed in their world: a regulatory shift, an incident, a near-miss, a leadership change, that started the search.</div>
+        <div class="tc-why">Identifies the buying triggers you should be marketing to, not just the problem you solve.</div>
+        <div class="tc-tags"><span class="tag t-dg">Demand Gen</span><span class="tag t-pr">Product</span><span class="tag t-pm">Prod. Marketing</span><span class="tag t-sl">Sales</span></div>
+      </div>
+
+      <div class="tc" data-teams="pm,sl,dg,pr,ch">
+        <div class="tc-n">04</div>
+        <div class="tc-name">Competitor Intelligence</div>
+        <div class="tc-desc">Any mention of a competitor: who brought it up, what was said, the customer's perception, and how the rep handled it.</div>
+        <div class="tc-why">Real competitive intel from live deals is more accurate than any research report.</div>
+        <div class="tc-tags"><span class="tag t-pm">Prod. Marketing</span><span class="tag t-sl">Sales</span><span class="tag t-dg">Demand Gen</span><span class="tag t-pr">Product</span><span class="tag t-ch">Channel</span></div>
+      </div>
+
+      <div class="tc" data-teams="sl,pm,cs,ch">
+        <div class="tc-n">05</div>
+        <div class="tc-name">Objections and Friction Points</div>
+        <div class="tc-desc">Hesitation, pushback, unanswered concerns, and what happened next. Did the rep address it? Did the customer accept the answer?</div>
+        <div class="tc-why">Objection handling training and a signal for where messaging or product has gaps.</div>
+        <div class="tc-tags"><span class="tag t-sl">Sales</span><span class="tag t-pm">Prod. Marketing</span><span class="tag t-cs">CS</span><span class="tag t-ch">Channel</span></div>
+      </div>
+
+      <div class="tc" data-teams="sl,cs,pm">
+        <div class="tc-n">06</div>
+        <div class="tc-name">Pricing and Value Perception</div>
+        <div class="tc-desc">Everything customers say about cost and purchasing: price reactions, budget constraints, capex vs. opex preferences, subscription model feedback, device ownership expectations, total cost of ownership concerns, how they'd prefer to pay, and how they justify the spend to their own leadership.</div>
+        <div class="tc-why">Pricing objections are rarely just about the number. They're about purchasing model, internal approval, and perceived value. This category captures all of it.</div>
+        <div class="tc-tags"><span class="tag t-sl">Sales</span><span class="tag t-cs">CS</span><span class="tag t-pm">Prod. Marketing</span></div>
+      </div>
+
+      <div class="tc" data-teams="br,pm,dg">
+        <div class="tc-n">07</div>
+        <div class="tc-name">Customer Narrative and Emotional Language</div>
+        <div class="tc-desc">The metaphors, emotional framing, and imagery customers reach for. "It's like having eyes on site when I can't be there" is a campaign headline.</div>
+        <div class="tc-why">Your creative brief. The language that makes campaigns feel human, not corporate.</div>
+        <div class="tc-tags"><span class="tag t-br">Brand</span><span class="tag t-pm">Prod. Marketing</span><span class="tag t-dg">Demand Gen</span></div>
+      </div>
+
+      <div class="tc" data-teams="cs,pm,sl,dg">
+        <div class="tc-n">08</div>
+        <div class="tc-name">ROI and Business Outcomes</div>
+        <div class="tc-desc">Whether and how customers can quantify the value of Blackline to their own organization: safety record improvements, incident reduction, compliance proof for regulators, productivity gains, near-miss prevention, and how they report this value upward. Also includes cases where customers struggle to demonstrate ROI internally.</div>
+        <div class="tc-why">The most powerful currency in renewals, references, and closing new deals. If customers can't prove value to their own leadership, they're at risk regardless of how much they personally believe in the product.</div>
+        <div class="tc-tags"><span class="tag t-cs">CS</span><span class="tag t-pm">Prod. Marketing</span><span class="tag t-sl">Sales</span><span class="tag t-dg">Demand Gen</span></div>
+      </div>
+
+      <div class="tc" data-teams="cs,pm,sl">
+        <div class="tc-n">09</div>
+        <div class="tc-name">Case Study and Reference Signals</div>
+        <div class="tc-desc">Moments of unsolicited advocacy, vivid outcome stories, or emotional impact statements from customers who would make strong references.</div>
+        <div class="tc-why">Surfaces CS and marketing opportunities passively. No manual nomination needed.</div>
+        <div class="tc-tags"><span class="tag t-cs">CS</span><span class="tag t-pm">Prod. Marketing</span><span class="tag t-sl">Sales</span></div>
+      </div>
+
+      <div class="tc" data-teams="pm,br,cs,sl">
+        <div class="tc-n">10</div>
+        <div class="tc-name">Solution and Value Language</div>
+        <div class="tc-desc">How customers describe what the solution does for them: the outcome, the feeling, the business impact, in their own words.</div>
+        <div class="tc-why">Close the loop between problem and value proposition without internal jargon.</div>
+        <div class="tc-tags"><span class="tag t-pm">Prod. Marketing</span><span class="tag t-br">Brand</span><span class="tag t-cs">CS</span><span class="tag t-sl">Sales</span></div>
+      </div>
+
+      <div class="tc" data-teams="pr,pm,cs,da">
+        <div class="tc-n">11</div>
+        <div class="tc-name">Feature and Capability Feedback</div>
+        <div class="tc-desc">What customers say about specific features, devices, or capabilities: what they value, what frustrates them, what's missing, what they use in ways we didn't design for, and what they stopped using altogether.</div>
+        <div class="tc-why">Adoption patterns matter as much as feature requests. A feature nobody uses tells you as much as a feature everyone wants.</div>
+        <div class="tc-tags"><span class="tag t-pr">Product</span><span class="tag t-pm">Prod. Marketing</span><span class="tag t-cs">CS</span><span class="tag t-da">Data</span></div>
+      </div>
+
+      <div class="tc" data-teams="sw,pr,cs,da">
+        <div class="tc-n">12</div>
+        <div class="tc-name">Technical and Integration Signals</div>
+        <div class="tc-desc">Integration requests, API mentions, technical friction, connectivity issues, and compatibility challenges with other systems customers run.</div>
+        <div class="tc-why">Software roadmap input that often stays invisible, especially from non-technical discovery calls.</div>
+        <div class="tc-tags"><span class="tag t-sw">Software</span><span class="tag t-pr">Product</span><span class="tag t-cs">CS</span><span class="tag t-da">Data</span></div>
+      </div>
+
+      <div class="tc" data-teams="ch,sl">
+        <div class="tc-n">13</div>
+        <div class="tc-name">Partner and Channel Signals</div>
+        <div class="tc-desc">How partners are mentioned: quality of introduction, customer confidence in the partner, positive or negative partner experience.</div>
+        <div class="tc-why">Channel intelligence that otherwise stays completely invisible in the data.</div>
+        <div class="tc-tags"><span class="tag t-ch">Channel</span><span class="tag t-sl">Sales</span></div>
+      </div>
+
+      <div class="tc" data-teams="cs,sl,pr">
+        <div class="tc-n">14</div>
+        <div class="tc-name">Customer Health and Expansion Signals</div>
+        <div class="tc-desc">Signals that indicate whether an account is growing or at risk: fleet size changes, service tier upgrades or downgrades, device model changes, expanding to new sites or reducing coverage, shifts in the customer's key champion, organizational changes like restructures or budget cuts, and language that suggests disengagement well before it becomes a formal conversation.</div>
+        <div class="tc-why">Fleet reductions and stakeholder changes are often the earliest warning signs.</div>
+        <div class="tc-tags"><span class="tag t-cs">CS</span><span class="tag t-sl">Sales</span><span class="tag t-pr">Product</span></div>
+      </div>
+
+      <div class="tc" data-teams="cs,ux,pr,ch">
+        <div class="tc-n">15</div>
+        <div class="tc-name">Adoption and Onboarding Experience</div>
+        <div class="tc-desc">The human side of getting up and running: team resistance, training challenges, manager buy-in, behaviour change, and what it took to get workers to actually use the solution daily. Technical setup and device issues are captured separately in category 16.</div>
+        <div class="tc-why">Deployment failing with people is a different problem from deployment failing with technology. This category owns the human side.</div>
+        <div class="tc-tags"><span class="tag t-cs">CS</span><span class="tag t-ux">UX</span><span class="tag t-pr">Product</span><span class="tag t-ch">Channel</span></div>
+      </div>
+
+      <div class="tc" data-teams="pr,sw,cs,sl,da">
+        <div class="tc-n">16</div>
+        <div class="tc-name">Service, Device and Technical Performance</div>
+        <div class="tc-desc">How customers describe the real-world performance of what they've been given: push-to-talk reliability, monitoring response times, device battery life, hardware failures, sensor accuracy, accessory issues, connectivity problems, and location accuracy.</div>
+        <div class="tc-why">The product was sold and deployed, but it's not working as expected. Sales needs this before they oversell. Product and Software need it for quality decisions.</div>
+        <div class="tc-tags"><span class="tag t-pr">Product</span><span class="tag t-sw">Software</span><span class="tag t-cs">CS</span><span class="tag t-sl">Sales</span><span class="tag t-da">Data</span></div>
+      </div>
+
+      <div class="tc" data-teams="da,cs,pr,ux,sw">
+        <div class="tc-n">17</div>
+        <div class="tc-name">Data Value and Usage</div>
+        <div class="tc-desc">How customers actually use (or fail to use) the data and dashboards they already have. Is the data helping with compliance, incident investigation, reporting, or productivity? Is it actionable or just noise? Do customers know how to interpret it, and do they want Blackline to do the analysis for them or to be enabled to do it themselves?</div>
+        <div class="tc-why">Different from asking what reporting features customers want. This captures whether the value of the data product is actually landing in practice.</div>
+        <div class="tc-tags"><span class="tag t-da">Data</span><span class="tag t-cs">CS</span><span class="tag t-pr">Product</span><span class="tag t-ux">UX</span><span class="tag t-sw">Software</span></div>
+      </div>
+
+      <div class="tc" data-teams="ux,pr,cs,da">
+        <div class="tc-n">18</div>
+        <div class="tc-name">Usability and Workflow Friction</div>
+        <div class="tc-desc">Interface confusion, workflow friction, onboarding struggles, workarounds customers have invented because the designed flow doesn't match how they work.</div>
+        <div class="tc-why">Distinct from feature gaps. The feature may exist, but the design creates friction. Only UX can fix this.</div>
+        <div class="tc-tags"><span class="tag t-ux">UX</span><span class="tag t-pr">Product</span><span class="tag t-cs">CS</span><span class="tag t-da">Data</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- DISTRIBUTION -->
+<section id="dist">
+  <div class="wrap">
+    <div class="slabel">Distribution model</div>
+    <h2 class="stitle">How insights reach each team</h2>
+    <p class="sintro">The goal is not to produce an email that gets deleted. Every output must answer: what is the insight, what is the verbatim evidence, what does this suggest we do or watch?</p>
+    <div class="dgrid">
+      <div class="dc">
+        <div class="dc-lbl">Output 01: Scheduled reports</div>
+        <div class="dc-title">Team-specific intelligence briefs</div>
+        <div class="dc-desc">Each team receives a structured brief containing only their relevant signal categories, on a weekly or biweekly schedule. Consistent, expected, and always grounded in the previous period's calls.</div>
+        <div class="dc-note">Every insight includes: the exact customer quote, call type, date, customer segment, and whether the statement was prompted or unprompted. Never a paraphrased or assumed statement.</div>
+      </div>
+      <div class="dc">
+        <div class="dc-lbl">Output 02: Trend reports</div>
+        <div class="dc-title">Rolling 4–8 week pattern view</div>
+        <div class="dc-desc">Weekly reports show what happened. Trend reports show what's changing. A signal appearing consistently across six weeks means something different than one that appeared once. Absence is tracked too. A topic that stops appearing is noted, not silently dropped.</div>
+        <div class="dc-note">If push-to-talk stops being mentioned, the trend report asks why. Did customers stop caring, or did the team stop talking about it?</div>
+      </div>
+      <div class="dc">
+        <div class="dc-lbl">Output 03: Query engine</div>
+        <div class="dc-title">Ask the data directly</div>
+        <div class="dc-desc">A plain-language interface that searches the structured insight database. Ask "what do oil and gas customers say when they first describe their safety problem?" and get real quotes with call context, segment, and date.</div>
+        <div class="dc-note">This replaces ad-hoc Chorus keyword searches. The difference: the engine reads context, not just keywords.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section id="quality" class="alt">
+  <div class="wrap">
+    <div class="slabel">Quality standards</div>
+    <h2 class="stitle">What makes an insight credible</h2>
+    <p class="sintro">The system is only valuable if its outputs are trusted. Every insight must meet these standards, or it becomes another notification that signals nothing.</p>
+    <div class="qgrid">
+      <div class="qc"><div class="qnum">01</div><div><div class="qtitle">Exact quotes only</div><div class="qdesc">Never paraphrase a customer quote. If the exact words aren't there, the insight doesn't ship. "Customers like push-to-talk" is not evidence. A specific quote from a specific call is.</div></div></div>
+      <div class="qc"><div class="qnum">02</div><div><div class="qtitle">Prompted vs. unprompted flagged</div><div class="qdesc">Every quote is tagged based on the surrounding exchange. A customer who spontaneously describes a problem carries more weight than one who agrees when asked. This distinction is what Chorus trackers cannot detect, because context is required.</div></div></div>
+      <div class="qc"><div class="qnum">03</div><div><div class="qtitle">Frequency context always included</div><div class="qdesc">An insight appearing once in 200 calls is different from one appearing in 40. Every insight carries its frequency signal: not just what was said, but how often and across which call types and segments.</div></div></div>
+      <div class="qc"><div class="qnum">04</div><div><div class="qtitle">Source traceable to the call</div><div class="qdesc">Every insight traces back to a specific call: date, call type, customer segment, and rep. If a claim needs to be verified or a customer followed up with, the source is always one click away.</div></div></div>
+      <div class="qc"><div class="qnum">05</div><div><div class="qtitle">Absence is a signal too</div><div class="qdesc">If a category stops appearing in reports, that's noted, not ignored. A sudden drop in competitor mentions may mean the team stopped probing, not that competition stopped being relevant. Trend reports surface disappearances, not just appearances.</div></div></div>
+      <div class="qc"><div class="qnum">06</div><div><div class="qtitle">Internal language flagged separately</div><div class="qdesc">The reading prompts are designed to detect when Blackline language has been introduced into a customer's response and flag it. The goal is to keep internal speak out of the insight layer, not let it build up as "voice of customer."</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="slabel">Build roadmap</div>
+    <h2 class="stitle">What needs to happen</h2>
+    <p class="sintro">Five phases from framework to live system. The most critical phase is not the technical build. It's the prompt design. Getting that right determines whether the output is intelligence or noise.</p>
+    <div class="phases">
+      <div class="phase">
+        <div class="phdot">1</div>
+        <div class="phbox">
+          <div class="phhead"><div class="phtitle">Chorus API scoping</div><div class="phtime">2–3 weeks</div></div>
+          <div class="phdesc">Understand exactly what the Chorus API provides: transcript format, available call details, push vs. pull mechanism, authentication, and rate limits. This shapes the collection and processing setup for everything that follows.</div>
+          <div class="phtasks"><span class="phtask">API capabilities call with Chorus</span><span class="phtask">Transcript format documentation</span><span class="phtask">Call details schema review</span><span class="phtask">Webhook vs. polling decision</span><span class="phtask">Personal data and privacy scope</span></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phdot">2</div>
+        <div class="phbox">
+          <div class="phhead"><div class="phtitle">Prompt and category design</div><div class="phtime">3–4 weeks</div></div>
+          <div class="phdesc">The most critical phase. Build and test the Claude prompts against real Blackline transcripts. Define the structured output format. Encode the quality standards into the system at this stage, including prompted/unprompted detection and internal language flagging.</div>
+          <div class="phtasks"><span class="phtask">Finalise signal category definitions</span><span class="phtask">Write and test reading prompts</span><span class="phtask">Define structured output format</span><span class="phtask">Test prompted/unprompted detection</span><span class="phtask">Validate on 20–30 real transcripts</span><span class="phtask">Internal language detection rules</span></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phdot">3</div>
+        <div class="phbox">
+          <div class="phhead"><div class="phtitle">Pipeline build</div><div class="phtime">4–6 weeks</div></div>
+          <div class="phdesc">Connect Chorus to Claude, build the automation pipeline, and set up the database. Every new transcript is processed and stored automatically, with no human in the loop for the reading step.</div>
+          <div class="phtasks"><span class="phtask">Chorus to Claude connector</span><span class="phtask">Automated processing pipeline</span><span class="phtask">Database design and setup</span><span class="phtask">Error handling and retry logic</span><span class="phtask">Call detail tagging automation</span></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phdot">4</div>
+        <div class="phbox">
+          <div class="phhead"><div class="phtitle">Distribution design</div><div class="phtime">2–3 weeks</div></div>
+          <div class="phdesc">Build the report templates for each team. Set the delivery schedule. Establish the format that makes insights actionable, not just informational. Pilot with two or three teams before full rollout.</div>
+          <div class="phtasks"><span class="phtask">Report template per team</span><span class="phtask">Delivery schedule per team</span><span class="phtask">Delivery channel (email, Teams, portal)</span><span class="phtask">Trend report structure</span><span class="phtask">Pilot with 2–3 teams first</span></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phdot">5</div>
+        <div class="phbox">
+          <div class="phhead"><div class="phtitle">Query interface</div><div class="phtime">4–6 weeks</div></div>
+          <div class="phdesc">Build the plain-language query layer on top of the database. This is the "ask the data" capability that replaces ad-hoc Chorus searches with context-aware answers available to any team member.</div>
+          <div class="phtasks"><span class="phtask">Query interface design</span><span class="phtask">Claude API integration</span><span class="phtask">Access control per team</span><span class="phtask">Response format standards</span><span class="phtask">User testing with key stakeholders</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN QUESTIONS -->
+<section id="oq">
+  <div class="wrap">
+    <div class="slabel">Open questions</div>
+    <h2 class="stitle">What needs to be resolved</h2>
+    <p class="sintro">These are decisions that need input from the right people before the build begins, not blockers, but things to resolve early.</p>
+    <div class="oqgrid">
+      <div class="oqi">How exactly does the Chorus API work? Push vs. pull, transcript format, available call details, authentication, and rate limits. The next call with Chorus will clarify.</div>
+      <div class="oqi">What is the right storage setup? A simple tool like Airtable works as a starting point. A proper database may be needed at scale. The answer affects how the query interface is built.</div>
+      <div class="oqi">Who owns the prompts and ongoing upkeep? As Blackline's messaging evolves, so must the reading prompts. This needs a named owner, not a one-time build.</div>
+      <div class="oqi">What is the right delivery schedule per team? Weekly suits fast-moving categories (competitor intel, deal signals). Monthly may work better for slower-moving ones (market trends, messaging resonance).</div>
+      <div class="oqi">What are the data privacy considerations? Customer names, deal details, and sensitive financial information appear in transcripts. A governance model is needed before the pipeline goes live.</div>
+      <div class="oqi">Who checks the output in the first 4–6 weeks? Initial results should be reviewed by a human to confirm the prompts are working as intended. Who does that, and what does sign-off look like?</div>
+    </div>
+  </div>
+</section>
+
+<footer>Blackline Safety &nbsp;·&nbsp; Conversation Intelligence Framework &nbsp;·&nbsp; Marketing Team Internal &nbsp;·&nbsp; Draft for Alignment</footer>
+
+<div id="modal-overlay">
+  <div id="modal-box">
+    <button id="modal-close" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11 3L3 11M3 3l8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ── TEAM FILTER ────────────────────────────────────────────
+const teamMap={
+  dg:[1,2,3,4,7,8],
+  pm:[1,2,4,5,6,7,8,9,10],
+  br:[1,7,10],
+  sl:[1,2,3,4,5,6,7,8,9,10,13,14,15,16],
+  cs:[3,5,6,8,9,10,11,12,14,15,16,17,18],
+  pr:[1,2,3,4,5,8,10,11,12,14,15,16,17,18],
+  ch:[2,4,5,13,15],
+  da:[11,12,16,17,18],
+  sw:[12,16,17],
+  ux:[15,17,18]
+};
+let active='all';
+document.querySelectorAll('.pill').forEach(p=>{
+  p.addEventListener('click',()=>{
+    const t=p.dataset.team;
+    active=(active===t)?'all':t;
+    document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x.dataset.team===active));
+    document.querySelectorAll('.tc').forEach(card=>{
+      const teams=card.dataset.teams.split(',');
+      if(active==='all'){card.classList.remove('dim','lit');}
+      else if(teams.includes(active)){card.classList.remove('dim');card.classList.add('lit');}
+      else{card.classList.remove('lit');card.classList.add('dim');}
+    });
+  });
+});
+
+// ── EXPANDED CONTENT ───────────────────────────────────────
+const exp={
+  1:{signals:[
+    "We have over 600 pump stations and my guys go out to manholes and lift stations by themselves at least 3 times a week. If something happens to them I want to know right away, not hey have you heard from so-and-so lately",
+    "Our old radios would alert whenever they went horizontal. Guys would throw them in their bags and everyone would get alarms while the person had already walked away. Too many false alarms and we had to stop using them",
+    "There was an intruder in the lab overnight. Since then the person working alone all night wanted someone to check in, but check-ins kept getting missed and forgotten. Everyone found that frustrating and it became another step nobody wanted to own",
+    "My safety specialists go out in the field at least 3 times a week to manholes and pump stations, sometimes by themselves, 2 separate guys in 2 separate vehicles. I want to know as soon as possible if something happens to them",
+    "During storm season I'm on call 24/7. Last year after the hurricane hit I think I got 4 hours of sleep. When my guys are out in the field at 2 in the morning I have no way of knowing if they're okay until someone calls me"
+  ]},
+  2:{signals:[
+    "The county HAZMAT team already switched to Blackline and we want interoperability. When we're on a scene together we want to be able to see each other's readings and communicate on the same system",
+    "Our MSA meters are getting close to 8 years old. If we're going to replace them we might as well go in a direction that gives us more than just gas detection and works with the rest of the county",
+    "We lost a major contract bid specifically because we couldn't demonstrate our safety capability to the client. After that, leadership couldn't ignore it anymore",
+    "Two of our treatment plants have gas detection contracts coming up in April and one in July. They're going to be looking at options. I've already brought some of our devices over and gave them the same presentation I gave to our own management",
+    "There was an incident with an intruder overnight. Lone worker safety had already been on our safety committee's agenda for 3 to 4 years. That incident just made it impossible to keep delaying"
+  ]},
+  3:{signals:[
+    "Our existing meters are close to 8 years old and we're at the point where we need to replace them. If we're going to get another one we might as well go in the direction that gives us interoperability with the rest of the county",
+    "Their gas detection contracts are coming up for renewal in April and July. The timing is right to evaluate what else is available and whether a combined solution makes more sense",
+    "The county had already switched and presented it to us. We train together, we're on scenes together. It made sense to align on the same platform",
+    "I've been working with my supplier since 2014. When he recommended Blackline I trusted that. Now I'm in a new role and I'm bringing it with me",
+    "We've grown our fleet significantly over the last few months and we're heading into our busy season. Our old manual check-in process just doesn't scale to this size of operation"
+  ]},
+  4:{signals:[
+    "We currently have MSA 4-gas meters across the team. We haven't had any issues with the gas readings. It's just that we're close to end of life and the county has already switched, so we want interoperability",
+    "Most of the others we're looking at are Industrial Scientific. With that system you need a Bluetooth and WiFi extender. You're not going to need that with Blackline because they have the built-in cellular capability",
+    "Regular Drager, Honeywell, a lot of your competitors, they don't have the built-in lone worker features. You're getting the push-to-talk, the fall detection, the monitoring, all in one device",
+    "We already have department-issued radios integrated island-wide. We're not looking at Blackline for the radio features. We're interested specifically because of the monitoring and the man-down capability",
+    "We looked at a few different options. Some only do gas, some only do lone worker. The reason we're here is that the combined capability means we potentially replace two separate programs with one device"
+  ]},
+  5:{signals:[
+    "We're up in the sticks on a logging road between cell towers. I don't know what the coverage is like up there. That's my main concern before we commit to the cellular version",
+    "IT approval is going to add 3 to 4 weeks to this timeline minimum. They have a standard process for any new platform and there's no shortcut around it",
+    "Fall detection is going off every time I sit down too fast in my vehicle. If that keeps happening my guys are going to stop trusting the device and just start ignoring it",
+    "We're coming up on our plant shutdown in April. Our safety coordinator is completely booked. Can we push the trial to May when things calm down?",
+    "My manager is a try-before-you-buy kind of person. Even for 2 devices he's going to want to trial the cellular option first and then step up from there if the connectivity holds"
+  ]},
+  6:{signals:[
+    "We're a contracted department so we have to play the budget game. Our new budget starts tomorrow and I need a quote today so I can plan ahead for the year",
+    "We'd probably just buy them. We're only looking at 2 devices so I don't foresee that being a problem. It's not a large capital expense at that scale",
+    "Are we going to need to upgrade every 4 years or will it maintain its functionality? I want to understand the long-term cost before I commit to a purchase",
+    "Are there any grants we could file for? We do a lot of stuff with grants. We tried to do a regional one last year but it just didn't go through with everything that happened with funding",
+    "We rent for most projects because it gets charged back to the client. But for permanent sites it makes more sense to own. We'd want to see pricing on both before deciding"
+  ]},
+  7:{signals:[
+    "The check-in is what started all of this. The idea that you just set it, forget about it, every night it just happens automatically. You don't have to add another step to someone's shift for someone else to take care of",
+    "One of our guys pulled the latch and the response was quick and timely. It actually gave him a lot of peace of mind that if he was ever in a real emergency this device actually works",
+    "This is a non-revenue means of technology. We're willing to put this investment towards our people. But if the technology doesn't work, it's going to fail our people, and then we've all just wasted this money",
+    "When minutes matter these are lifesavers. That's what it comes down to. I need to trust that it works before I can get my team to trust it",
+    "I told their management the same thing I told ours. I brought the devices over and showed them the features. You should be working for Blackline, not me"
+  ]},
+  8:{signals:[
+    "We've had zero recordable incidents since we deployed. I can't attribute all of it to this but leadership knows it's part of the story and it's in the renewal conversation",
+    "My CFO asks me every budget cycle what this investment is returning. I believe in it completely but I can't give them a number and that's becoming a problem at renewal",
+    "We saved on our insurance renewal last year and the safety program was part of the justification we gave to the insurer",
+    "I can demonstrate compliance to our regulator now. Before this I was relying on paper records and hoping nothing happened during an audit",
+    "I feel the value every single day on the ground but I cannot quantify it for leadership in a way that actually protects the budget at renewal time"
+  ]},
+  9:{signals:[
+    "I've been using these at my previous facility for years. Now that I'm in this new role I brought it with me and I've already presented it to management here before you even reached out",
+    "I brought some of our devices over to the other departments and walked them through the features myself. You should be calling them too, they're already interested",
+    "If you need someone to talk to a prospective client about what it's actually like to run this program day to day, I'm happy to do that",
+    "Seeing the response time when someone pulls the latch, that moment gave our whole team confidence that it actually works. That's the story I'd tell anyone considering this"
+  ]},
+  10:{signals:[
+    "If this device can eventually replace the gas meter, the radio, and the man-down all at once, that's a completely different conversation about value and total cost",
+    "All the guys who use it at our other facility love them. I've never heard a complaint from them in years. That's what made me want to bring it to this team",
+    "It's not just about the alert. It's knowing that if something does happen there's a real person responding within seconds. That changes how workers feel about going into a space alone",
+    "Before this we were relying on someone calling in to check. Now the device handles it. That's the difference between a process that depends on people remembering and one that just runs"
+  ]},
+  11:{signals:[
+    "I had no idea you could set a countdown timer on gas exposure before the alarm triggers. That's exactly what we need for areas where heavy machinery passes through periodically. You're not continuously exposed, you're just walking past",
+    "We have trunk radios integrated island-wide. The push-to-talk feature isn't something we'd use, but the lone worker and gas detection in one device is the whole pitch for us",
+    "One of my guys was getting a lot of chatter through the push-to-talk. We didn't realize everyone was on the same channel. Once I understand how channels work that's a completely fixable problem",
+    "I didn't even know about the daily reminder feature in the app. That's actually what's causing the usage stats to look inflated. People aren't turning off monitoring at end of day",
+    "The modular design is the thing I keep coming back to. Pop off the cartridge and put on a different one for a different job. You don't need separate devices for each application"
+  ]},
+  12:{signals:[
+    "IT flagged specific questions about data residency, where device telemetry is stored, who has read access to the server, and what the retention policy is at end of contract",
+    "We need gas log data, event data, and alert data flowing into our data lake in CSV format on a daily schedule. That's what we need to build our own dashboards on top of",
+    "The device needs to work reliably on AT&T. That's our primary carrier for all company-issued devices and if it doesn't hold up that's a problem for us",
+    "We have our own internal operations platform and we want to explore whether there's an API to pull location and alert data into it directly without manual exports",
+    "We have separate development and production environments. Is there a way to test the data feed in dev before we point it at our production data lake?"
+  ]},
+  13:{signals:[
+    "We went through a distributor for the first group and had nothing but issues from start to finish. Connecting them, setting them up, the network key. Every device that came directly from Blackline was set up without a problem",
+    "My supplier has been my go-to for safety equipment for years. When he recommended Blackline I trusted that completely. His credibility got you in the door before you even made a call",
+    "The distributor is telling us they can fulfill the order but after last time I want confirmation from Blackline directly that the inventory is there and the setup is going to be clean",
+    "Is there a distributor in our area who can provide on-site support for initial setup and calibration? We don't have anyone internal who can own the technical side of the deployment",
+    "The supplier mentioned they could help us with grant applications for the purchase. That's actually a meaningful part of whether we can make the budget work this year"
+  ]},
+  14:{signals:[
+    "Expansion: We're coming into our busy season and we're going to need more operators. They all need devices. How quickly can we add to the account?",
+    "Expansion: Our other departments are seeing what we've built here and they want in. I've been presenting this internally and the interest is real",
+    "Risk: The failure rate on these devices is becoming unacceptable. My team is starting to ask why they should bother if it's going to fail them when they actually need it",
+    "Risk: Our contract ends in May. We haven't had a formal renewal conversation yet but I need to understand what inventory looks like and what our options are",
+    "Risk: We never really got everyone using it consistently. Some groups are fully on board and others barely turn it on. Until I solve the adoption problem I can't justify expanding"
+  ]},
+  15:{signals:[
+    "The previous devices had too many false alarms and workers started ignoring them. The moment they started ignoring alerts from that device the whole safety program lost credibility. I can't have that happen again with this one",
+    "Our usage data shows some workers at over 100 hours a month and others at 8. That range tells me we have a serious consistency problem that reminders alone aren't fixing",
+    "The device is going off when people sit down, get in and out of vehicles, climb steps. If my workers can't predict when it's going to alarm they're going to start leaving it behind",
+    "Workers don't actually mind the device. What they mind is feeling monitored. Getting the framing right, that this is about protecting them not tracking them, is the real adoption challenge",
+    "We need this to be part of the morning routine the same way clocking in is. Until it becomes that automatic the compliance is always going to be patchy in some groups"
+  ]},
+  16:{signals:[
+    "The firmware on two devices has been stuck at 4 percent for 3 days. Even after we changed the bridge and the cartridge. At some point you just have to replace them. I can't keep troubleshooting",
+    "We had 146 alerts in one month and 77 of them were missed check-ins because of how the high risk mode is configured. That is starting to become unacceptable for the price we're paying",
+    "Fall detection is going off every time I sit down too fast in my vehicle. The sensitivity is at 80 and that's just too sensitive for the kind of movement my guys do in the field all day",
+    "We probably have 150 to 200 devices that are just gone. When the transition happened people got calls from HR and walked off the job. There was no official return process. It just became a free for all"
+  ]},
+  17:{signals:[
+    "We run a usage and compliance report every month. What it's showing us is that some groups are at full compliance and others are barely using the devices at all. Now we need to figure out why",
+    "The data is there in the platform but some of it is being skewed because workers aren't properly closing the app at end of shift. The usage hours are meaningless until we fix that behaviour",
+    "The compliance report saves us hours of manual work before every regulatory review. That's the one output the whole team actually uses consistently every quarter",
+    "We mostly pull the data after an incident to reconstruct the timeline of what happened. The real-time monitoring is there but nobody is actively watching it day to day",
+    "I'd love someone to sit with us and show us what we should actually be looking at and what it means for our operations. The data is all there. We just don't know how to read it"
+  ]},
+  18:{signals:[
+    "Fall detection keeps triggering when workers sit down, get in and out of vehicles, or climb steps. They can't predict when it's going to go off and they're starting to find workarounds to avoid it",
+    "The push-to-talk was picking up chatter from everyone at once. A few workers stopped using it because it was too disruptive during detailed work",
+    "The Loaner Mobile app doesn't have an obvious way to stop monitoring at end of shift. Workers close their phone and go home and the app stays running all night. The usage data is completely skewed by this",
+    "Getting into the bump test menu with gloves on in cold conditions is slow. By the time you've navigated through the steps the whole crew is standing around waiting on you",
+    "When a configuration change happens on the backend the device makes a sound and workers have no idea what it means. It creates confusion in the field and then they call in asking what happened"
+  ]}
+};
+// ── EXPAND BUTTONS ─────────────────────────────────────────
+const expandSVG=`<svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M7 1h3v3M10 1 6 5M4 10H1V7M1 10l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+document.querySelectorAll('.tc').forEach(card=>{
+  const n=parseInt(card.querySelector('.tc-n').textContent);
+  const btn=document.createElement('button');
+  btn.className='tc-expand';
+  btn.setAttribute('aria-label','Expand');
+  btn.innerHTML=expandSVG;
+  btn.addEventListener('click',e=>{e.stopPropagation();openModal(n,card);});
+  card.appendChild(btn);
+});
+
+// ── MODAL LOGIC ────────────────────────────────────────────
+const overlay=document.getElementById('modal-overlay');
+const modalContent=document.getElementById('modal-content');
+
+function openModal(n,card){
+  const data=exp[n]||{};
+  const num=card.querySelector('.tc-n').textContent;
+  const name=card.querySelector('.tc-name').textContent;
+  const desc=card.querySelector('.tc-desc').textContent;
+  const why=card.querySelector('.tc-why').textContent;
+  const tagsHTML=card.querySelector('.tc-tags').innerHTML;
+  let html=`<div class="m-num">${num}</div><div class="m-name">${name}</div><div class="m-desc">${desc}</div><div class="m-why">${why}</div><div class="m-tags">${tagsHTML}</div>`;
+  if(data.signals&&data.signals.length){
+    html+=`<div class="m-stitle">Signals to listen for</div><ul class="m-signals">`;
+    data.signals.forEach(s=>{html+=`<li>${s}</li>`;});
+    html+=`</ul>`;
+  }
+  modalContent.innerHTML=html;
+  overlay.classList.add('open');
+  setTimeout(()=>document.getElementById('modal-close').focus(),50);
+}
+
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal();});
+document.getElementById('modal-close').addEventListener('click',closeModal);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+function closeModal(){overlay.classList.remove('open');}
+</script>
+</body>
+</html>
